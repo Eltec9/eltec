@@ -66,6 +66,10 @@
   color:#fff;
   transform:translateY(-1px);
 }
+.section-toggle-button.active{
+  background:#0d6efd;
+  color:#fff;
+}
 
 .qty-input{width:70px;margin:auto;text-align:center;}
 .price{color:#1e6fff;font-weight:bold;font-size:18px;}
@@ -196,8 +200,9 @@ body.cart-open .carousel-control-next {
 
 <!-- MENU -->
 <div class="container my-4">
-  <div class="d-flex align-items-center justify-content-between mb-2">
+  <div class="d-flex align-items-center gap-2 mb-2">
     <span id="sectionsToggle" class="btn section-toggle-button">Secciones</span>
+    <button type="button" id="navidadToggle" class="btn section-toggle-button">🎄 NAVIDAD</button>
   </div>
   <div id="categoryBar" class="mb-3" style="display:none;"></div>
 <h3>Menú</h3>
@@ -1397,6 +1402,7 @@ function normalizeText(text){
 
 function getCategory(name){
   let lower = normalizeText(name.toLowerCase());
+  if(lower.includes("copito") || lower.includes("cortina") || lower.includes("foquito") || lower.includes("guirnalda")) return "NAVIDAD";
   if(lower.includes("balanza")) return "Balanzas";
   if(lower.includes("cuchilla")) return "Cuchillas";
   if(lower.includes("linterna")) return "Linternas";
@@ -1426,7 +1432,7 @@ function buildCategoryButtons(){
     return acc;
   }, {});
   counts["Todos"] = cards.length;
-  const order = ["Todos","Balanzas","Cuchillas","Linternas","Auriculares","Cables","Cámara","Audio","Marcadores","Cabezales","Termos","Estufas","Cortadoras de pelo","Futbol","Iluminación","Electrónica","Accesorios","Gaming","Otros"];
+  const order = ["Todos","NAVIDAD","Balanzas","Cuchillas","Linternas","Auriculares","Cables","Cámara","Audio","Marcadores","Cabezales","Termos","Estufas","Cortadoras de pelo","Futbol","Iluminación","Electrónica","Accesorios","Gaming","Otros"];
   const categories = order.filter(c=>counts[c]).concat(Object.keys(counts).filter(c=>!order.includes(c)));
   const bar = document.getElementById("categoryBar");
   bar.innerHTML = "";
@@ -1457,6 +1463,8 @@ function updateCategoryButtons(){
     const text = btn.textContent.split(" (")[0];
     btn.classList.toggle("active", text===currentCategory);
   });
+  const navidadToggle = document.getElementById("navidadToggle");
+  if(navidadToggle) navidadToggle.classList.toggle("active", currentCategory==="NAVIDAD");
 }
 
 function filterProducts(){
@@ -1478,6 +1486,14 @@ sectionsToggle.addEventListener("click", () => {
   const bar = document.getElementById("categoryBar");
   const isHidden = bar.style.display === "none" || bar.style.display === "";
   bar.style.display = isHidden ? "flex" : "none";
+});
+
+const navidadToggle = document.getElementById("navidadToggle");
+navidadToggle.addEventListener("click", () => {
+  currentCategory = currentCategory === "NAVIDAD" ? "Todos" : "NAVIDAD";
+  navidadToggle.classList.toggle("active", currentCategory === "NAVIDAD");
+  updateCategoryButtons();
+  filterProducts();
 });
 
 discountCodeInput.addEventListener("input", () => {
