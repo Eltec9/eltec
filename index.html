@@ -873,6 +873,17 @@ html[data-theme="dark"] .form-control,html[data-theme="dark"] .catalog-grid .qty
 html[data-theme="dark"] .form-control::placeholder{color:#a8bad2;}
 @media(max-width:480px){.auth-bar{flex-wrap:wrap;}.extra-tool{padding:6px 8px;}}
 
+.store-search #search{padding-right:46px;}
+.store-search .search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;border-radius:50%;width:30px;height:30px;background:#e6effc;color:#284a75;font-size:22px;line-height:1;cursor:pointer}
+.search-suggestions{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:30;list-style:none;margin:0;padding:5px;background:#fff;border:1px solid #cbdcf2;border-radius:14px;box-shadow:0 12px 30px #14386626;max-height: min(340px, 48vh);overflow:auto}
+.search-suggestions li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;color:#183457;cursor:pointer}
+.search-suggestions li:hover,.search-suggestions li[aria-selected="true"]{background:#e5efff}
+.search-suggestions small{color:#526b89;font-size:.75rem}
+.store-search [hidden]{display:none!important}
+html[data-theme="dark"] .search-suggestions{background:#192538;border-color:#34445d}
+html[data-theme="dark"] .search-suggestions li{color:#e2eaf7}
+html[data-theme="dark"] .search-suggestions small{color:#afc0d8}
+html[data-theme="dark"] .search-suggestions li:hover,html[data-theme="dark"] .search-suggestions li[aria-selected="true"]{background:#304562}
 </style>
 </head>
 
@@ -1009,7 +1020,9 @@ html[data-theme="dark"] .form-control::placeholder{color:#a8bad2;}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
       </svg>
-      <input type="text" id="search" class="form-control" placeholder="Buscar producto..." onkeyup="buscar()">
+      <input type="text" id="search" class="form-control" placeholder="Buscar producto..." role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggestions" autocomplete="off">
+      <button type="button" id="clearSearch" class="search-clear" aria-label="Borrar búsqueda" hidden>×</button>
+      <ul id="searchSuggestions" class="search-suggestions" role="listbox" aria-label="Sugerencias de productos" hidden></ul>
     </div>
     <div class="store-filters">
       <button type="button" id="sectionsToggle" class="section-toggle-button" aria-expanded="false" aria-controls="categoryBar">
@@ -2478,7 +2491,7 @@ function filterProducts(){
   document.querySelectorAll(".product-card").forEach(card=>{
     const nombre = card.querySelector("h6").textContent.toLowerCase();
     const category = card.dataset.category;
-    const matchesSearch = nombre.includes(input);
+    const matchesSearch = window.eltecSearchMatches ? window.eltecSearchMatches(nombre, input, category) : nombre.includes(input);
     const matchesCategory = currentCategory=== "Todos" || category===currentCategory;
     card.parentElement.style.display = (matchesSearch && matchesCategory) ? "block" : "none";
   });
@@ -2877,5 +2890,6 @@ function buscar(){
 </dialog>
 <script type="module" src="./members.js"></script>
 <script type="module" src="./extras.js"></script>
+<script src="./search.js"></script>
 </body>
 </html>
