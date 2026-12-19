@@ -281,6 +281,207 @@ body.cart-open .carousel-control-next {
   transform: scaleX(-1);
 }
 
+.store-discount,.store-menu{
+  border:1px solid #dbe5f3;
+  border-radius:20px;
+  padding:clamp(16px, 3vw, 26px);
+  box-shadow:0 5px 18px rgba(25, 65, 120, .07);
+  text-align:left;
+}
+.store-discount{background:linear-gradient(120deg,#f0f6ff,#fff 75%);}
+.store-discount-heading{display:flex;align-items:center;gap:13px;margin-bottom:18px;}
+.store-icon{
+  display:grid;
+  place-items:center;
+  width:44px;
+  height:44px;
+  flex:none;
+  border-radius:14px;
+  background:#dceaff;
+  color:#1756b0;
+}
+.store-icon svg{width:24px;height:24px;}
+.store-discount h4,.store-menu h3{color:#183b67;font-weight:700;margin:0;}
+.store-discount p{color:#526681;margin:3px 0 0;font-size:.95rem;}
+.store-discount .form-label,.store-menu .form-label{color:#344963;font-weight:600;}
+.store-discount .form-control,.store-search .form-control{
+  min-height:44px;
+  border:1px solid #c7d6e8;
+  border-radius:12px;
+  background:#fff;
+}
+.store-discount .form-control:focus,.store-search .form-control:focus{
+  border-color:#4584df;
+  box-shadow:0 0 0 3px rgba(37, 99, 235, .15);
+}
+.store-apply{
+  min-height:44px;
+  border:0;
+  border-radius:12px;
+  background:#1761c5;
+  color:#fff;
+  font-weight:600;
+  transition:background .18s, box-shadow .18s;
+}
+.store-apply:hover{background:#104b9c;box-shadow:0 3px 10px rgba(23, 97, 197, .22);}
+#discountMessage{margin-top:10px;font-size:.9rem;}
+.store-menu{background:#fff;}
+.store-menu h3{margin-bottom:16px;}
+.store-search{position:relative;}
+.store-search svg{
+  position:absolute;
+  left:14px;
+  top:50%;
+  transform:translateY(-50%);
+  width:20px;
+  height:20px;
+  color:#52729a;
+  pointer-events:none;
+}
+.store-search #search{max-width:none;padding-left:43px;}
+.store-filters{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 10px;}
+.store-filters .section-toggle-button{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-height:42px;
+  padding:8px 16px;
+  border:1px solid #b9d1f1;
+  border-radius:999px;
+  background:#f1f6ff;
+  color:#174ea6;
+  font-weight:600;
+}
+.store-filters svg{width:18px;height:18px;}
+.store-filters .section-toggle-button:hover,.store-filters .section-toggle-button.active{
+  background:#1761c5;
+  color:#fff;
+  border-color:#1761c5;
+}
+.store-filters #navidadToggle{
+  background:#fff5f3;
+  border-color:#efc4bb;
+  color:#a52c24;
+}
+.store-filters #navidadToggle:hover,.store-filters #navidadToggle.active{
+  background:#a52c24;
+  border-color:#a52c24;
+  color:#fff;
+}
+.store-menu #categoryBar{padding:8px 0 0;}
+.store-menu .category-btn{border-radius:999px;}
+.store-menu button:focus-visible,.store-discount button:focus-visible{
+  outline:3px solid #2563eb;
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion:reduce){
+  .store-apply,.store-filters .section-toggle-button{transition:none;}
+}
+.catalog-grid{padding-top:12px;padding-bottom:56px;}
+.catalog-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
+  text-align:left;
+}
+.catalog-heading h2{
+  color:#183b67;
+  font-size:clamp(1.5rem, 3vw, 2rem);
+  font-weight:700;
+  margin:0;
+}
+.catalog-heading p{color:#526681;margin:3px 0 0;}
+.catalog-grid .row > .col-md-3{width:100%;}
+@media (min-width:540px){
+  .catalog-grid .row > .col-md-3{width:50%;}
+}
+@media (min-width:900px){
+  .catalog-grid .row > .col-md-3{width:33.333333%;}
+}
+@media (min-width:1200px){
+  .catalog-grid .row > .col-md-3{width:25%;}
+}
+.catalog-grid .product-card{
+  height:100%;
+  overflow:hidden;
+  border:1px solid #dbe5f3;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 3px 12px rgba(25, 65, 120, .08);
+  transition:transform .2s, box-shadow .2s;
+}
+.catalog-grid .product-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 22px rgba(25, 65, 120, .15);
+}
+.catalog-grid .carousel{
+  background:#fff;
+  border-bottom:1px solid #e4ebf5;
+}
+.catalog-grid .card-img-top,.catalog-grid .carousel-item img{
+  height:220px;
+  padding:12px;
+  object-fit:contain;
+  background:#fff;
+}
+.catalog-grid .carousel-control-prev,.catalog-grid .carousel-control-next{
+  width:38px;
+  opacity:1;
+}
+.catalog-grid .carousel-control-prev{left:5px;}
+.catalog-grid .carousel-control-next{right:5px;}
+.catalog-grid .carousel-control-prev-icon,.catalog-grid .carousel-control-next-icon{
+  width:30px;
+  height:30px;
+  border:1px solid #dbe5f3;
+  border-radius:50%;
+  background-color:#fff;
+  background-size:11px 11px;
+  background-position:center;
+  box-shadow:0 2px 6px rgba(25, 65, 120, .12);
+}
+.catalog-grid .card-body{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:16px;
+}
+.catalog-grid .card-body h6{
+  color:#233e60;
+  font-weight:700;
+  line-height:1.35;
+  margin:0 0 6px;
+}
+.catalog-grid .price{
+  color:#1756b0;
+  font-size:1.2rem;
+  margin:0 0 8px;
+}
+.catalog-grid .qty-input{
+  width:76px;
+  border:1px solid #c7d6e8;
+  border-radius:10px;
+  margin:6px auto 12px !important;
+}
+.catalog-grid .add{
+  width:100%;
+  min-height:42px;
+  margin-top:auto;
+  border:0;
+  border-radius:12px;
+  background:#1761c5;
+  font-weight:600;
+}
+.catalog-grid .add:hover{background:#104b9c;}
+.catalog-grid button:focus-visible,.catalog-grid input:focus-visible{
+  outline:3px solid #2563eb;
+  outline-offset:2px;
+}
+@media (prefers-reduced-motion:reduce){
+  .catalog-grid .product-card{transition:none;}
+  .catalog-grid .product-card:hover{transform:none;}
+}
 </style>
 </head>
 
@@ -326,35 +527,63 @@ body.cart-open .carousel-control-next {
 
 <!-- CÓDIGO DE DESCUENTO -->
 <div class="container my-4">
-  <div class="card p-3 bg-light">
-    <h4>Códigos de descuento</h4>
-    <div class="row g-2 align-items-end">
-      <div class="col-md-6">
-        <label for="discountCode" class="form-label">Ingresa tu código:</label>
-        <input type="text" id="discountCode" class="form-control" placeholder="Código de descuento">
-      </div>
-      <div class="col-md-3">
-        <button class="btn btn-primary w-100" id="applyDiscountBtn">Aplicar código</button>
-      </div>
-      <div class="col-md-3">
-        <div id="discountMessage" hidden></div>
+  <section class="store-discount" aria-labelledby="discountTitle">
+    <div class="store-discount-heading">
+      <span class="store-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/>
+          <path d="M9 15l6-6M9 9h.01M15 15h.01"/>
+        </svg>
+      </span>
+      <div>
+        <h4 id="discountTitle">Códigos de descuento</h4>
+        <p>Ingresá tu código para aplicar el descuento.</p>
       </div>
     </div>
-  </div>
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-md-7">
+        <label for="discountCode" class="form-label">Tu código</label>
+        <input type="text" id="discountCode" class="form-control" placeholder="Código de descuento">
+      </div>
+      <div class="col-12 col-md-5">
+        <button type="button" class="store-apply w-100" id="applyDiscountBtn">Aplicar código</button>
+      </div>
+    </div>
+    <div id="discountMessage" role="status" hidden></div>
+  </section>
 </div>
 
 <!-- MENU -->
 <div class="container my-4">
-  <div class="d-flex align-items-center gap-2 mb-2">
-    <span id="sectionsToggle" class="btn section-toggle-button">Secciones</span>
-    <button type="button" id="navidadToggle" class="btn section-toggle-button">🎄 NAVIDAD</button>
-  </div>
-  <div id="categoryBar" class="mb-3" style="display:none;"></div>
-<h3>Menú</h3>
-<input type="text" id="search" class="form-control" placeholder="Buscar producto..." onkeyup="buscar()">
+  <section class="store-menu" aria-labelledby="menuTitle">
+    <h3 id="menuTitle">Menú de productos</h3>
+    <label for="search" class="form-label">Buscar en el catálogo</label>
+    <div class="store-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>
+      </svg>
+      <input type="text" id="search" class="form-control" placeholder="Buscar producto..." onkeyup="buscar()">
+    </div>
+    <div class="store-filters">
+      <button type="button" id="sectionsToggle" class="section-toggle-button" aria-expanded="false" aria-controls="categoryBar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        Secciones
+      </button>
+      <button type="button" id="navidadToggle" class="section-toggle-button" aria-pressed="false">🎄 Navidad</button>
+    </div>
+    <div id="categoryBar" class="mb-3" style="display:none;"></div>
+  </section>
 </div>
-
-<div class="container py-5">
+<div class="container catalog-grid">
+  <div class="catalog-heading">
+    <div>
+      <h2>Productos</h2>
+      <p>Explorá el catálogo de Eltec.</p>
+    </div>
+  </div>
 <div class="row g-4">
 
 <!-- 2 -->
@@ -1727,7 +1956,10 @@ function updateCategoryButtons(){
     btn.classList.toggle("active", text===currentCategory);
   });
   const navidadToggle = document.getElementById("navidadToggle");
-  if(navidadToggle) navidadToggle.classList.toggle("active", currentCategory==="NAVIDAD");
+  if(navidadToggle){
+    navidadToggle.classList.toggle("active", currentCategory==="NAVIDAD");
+    navidadToggle.setAttribute("aria-pressed", String(currentCategory==="NAVIDAD"));
+  }
 }
 
 function filterProducts(){
@@ -1749,6 +1981,7 @@ sectionsToggle.addEventListener("click", () => {
   const bar = document.getElementById("categoryBar");
   const isHidden = bar.style.display === "none" || bar.style.display === "";
   bar.style.display = isHidden ? "flex" : "none";
+  sectionsToggle.setAttribute("aria-expanded", String(isHidden));
 });
 
 const navidadToggle = document.getElementById("navidadToggle");
