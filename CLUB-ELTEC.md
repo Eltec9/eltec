@@ -6,9 +6,9 @@
 - Favoritos por cuenta, sincronizados mediante Firestore.
 - Ofertas por producto para usuarios registrados.
 - Cupones personales asignados desde Firebase. Se marcan como usados al guardar el pedido pendiente.
-- Se conserva el descuento de inicio de sesión existente.
+- El 5% se aplica automáticamente a todas las compras con sesión iniciada. Se conserva el descuento de bienvenida.
 
-Los precios Club no reciben descuentos adicionales. En productos a precio normal se aplica el mayor descuento disponible entre bienvenida, código general y cupón personal.
+Se aplica el mayor porcentaje disponible entre el 5% de cuenta, bienvenida y cupón personal sobre el subtotal, incluidos los precios Club. Los porcentajes no se suman. Ya no hay un código público.
 
 ## Activación
 
@@ -45,7 +45,7 @@ Agregá los campos siguientes.
 | usedAt | null | null |
 | expiresAt | timestamp | Fecha de vencimiento opcional |
 
-Un cupón solo se puede usar si supera los descuentos generales disponibles. La app lo marca como usado cuando guarda el pedido pendiente en Firestore. Si el pedido se cancela, el administrador puede asignar un cupón nuevo.
+Un cupón solo se puede usar si supera el 5% de cuenta y el descuento de bienvenida disponible. La app lo marca como usado cuando guarda el pedido pendiente en Firestore. Si el pedido se cancela, el administrador puede asignar un cupón nuevo.
 
 ## Alcance de seguridad
 

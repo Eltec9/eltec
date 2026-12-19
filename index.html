@@ -675,6 +675,7 @@ body.cart-open .carousel-control-next {
   <section><h3>Mis favoritos</h3><div id="accountFavorites"></div></section>
   <section><h3>Ofertas exclusivas</h3><div id="accountOffers"></div></section>
   <section><h3>Cupones personales</h3><div id="accountCoupons"></div></section>
+  <section><h3>Beneficio permanente</h3><p>5% de descuento en todas las compras con tu cuenta.</p></section>
   <section><h3>Descuento de bienvenida</h3><p>El descuento de inicio de sesión se aplica automáticamente cuando está disponible.</p></section>
 </dialog>
 
@@ -689,19 +690,11 @@ body.cart-open .carousel-control-next {
         </svg>
       </span>
       <div>
-        <h4 id="discountTitle">Códigos de descuento</h4>
-        <p>Ingresá tu código para aplicar el descuento.</p>
+        <h4 id="discountTitle">Beneficios Club Eltec</h4>
+        <p>Con tu cuenta tenés 5% de descuento en todas tus compras.</p>
       </div>
     </div>
-    <div class="row g-2 align-items-end">
-      <div class="col-12 col-md-7">
-        <label for="discountCode" class="form-label">Tu código</label>
-        <input type="text" id="discountCode" class="form-control" placeholder="Código de descuento">
-      </div>
-      <div class="col-12 col-md-5">
-        <button type="button" class="store-apply w-100" id="applyDiscountBtn">Aplicar código</button>
-      </div>
-    </div>
+    <button type="button" class="store-apply" id="benefitsAction">Iniciar sesión para acceder</button>
     <div id="discountMessage" role="status" hidden></div>
   </section>
 </div>
@@ -1989,22 +1982,38 @@ function formatPrice(n){return n.toLocaleString("es-AR");}
 let cart=[];
 let discountPercent = 0;
 let loginDiscountPercent = 0;
-let manualDiscountPercent = 0;
+let memberBasePercent = 0;
 let memberCoupon = null;
 let memberCouponPercent = 0;
 const CART_STORAGE_KEY = "eltec-cart";
-const DISCOUNT_CODE = "ELTEC5";
-const DISCOUNT_PERCENT = 5;
 const discountMessage = document.getElementById("discountMessage");
-const discountCodeInput = document.getElementById("discountCode");
-const applyDiscountBtn = document.getElementById("applyDiscountBtn");
+
+
+window.setMemberStatus = (signedIn) => {
+  memberBasePercent = signedIn ? 5 : 0;
+  loginDiscountPercent = 0;
+  memberCoupon = null;
+  memberCouponPercent = 0;
+  const button = document.getElementById("benefitsAction");
+  button.textContent = signedIn ? "Ver mis beneficios" : "Iniciar sesión para acceder";
+  discountMessage.textContent = signedIn ? "Descuento Club aplicado: 5%" : "";
+  discountMessage.hidden = !signedIn;
+  discountMessage.style.display = signedIn ? "block" : "none";
+  discountPercent = Math.max(memberBasePercent, loginDiscountPercent, memberCouponPercent);
+  update();
+};
+document.getElementById("benefitsAction").addEventListener("click", () => {
+  const account = document.getElementById("accountButton");
+  if (memberBasePercent && !account.hidden) account.click();
+  else document.getElementById("googleSignInBtn").click();
+});
 
 window.setMemberCoupon = (coupon) => {
-  if (coupon && coupon.percent <= Math.max(loginDiscountPercent, manualDiscountPercent)) return false;
+  if (coupon && coupon.percent <= Math.max(memberBasePercent, loginDiscountPercent)) return false;
   const hadCoupon = !!memberCoupon;
   memberCoupon = coupon;
   memberCouponPercent = coupon ? coupon.percent : 0;
-  discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent, memberCouponPercent);
+  discountPercent = Math.max(memberBasePercent, loginDiscountPercent, memberCouponPercent);
   if (coupon) {
     discountMessage.textContent = 'Cupón aplicado: ' + coupon.code + ' (' + coupon.percent + '%)';
     discountMessage.hidden = false;
@@ -2013,6 +2022,7 @@ window.setMemberCoupon = (coupon) => {
     discountMessage.textContent = '';
     discountMessage.hidden = true;
     discountMessage.style.display = 'none';
+    if (window.setLoginDiscount) window.setLoginDiscount(loginDiscountPercent);
   }
   update();
   return true;
@@ -2020,7 +2030,7 @@ window.setMemberCoupon = (coupon) => {
 
 window.setLoginDiscount = (percent) => {
   loginDiscountPercent = percent;
-  discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent, memberCouponPercent);
+  discountPercent = Math.max(memberBasePercent, loginDiscountPercent, memberCouponPercent);
 
   if (memberCoupon) {
     discountMessage.textContent = "Cupón aplicado: " + memberCoupon.code + " (" + memberCoupon.percent + "%)";
@@ -2032,9 +2042,16 @@ window.setLoginDiscount = (percent) => {
     discountMessage.classList.add("text-success");
     discountMessage.hidden = false;
     discountMessage.style.display = "block";
+  }else if (memberBasePercent) {
+    discountMessage.textContent = "Descuento Club aplicado: 5%";
+    discountMessage.classList.remove("text-danger");
+    discountMessage.classList.add("text-success");
+    discountMessage.hidden = false;
+    discountMessage.style.display = "block";
   }else{
     discountMessage.hidden = true;
     discountMessage.textContent = "";
+    discountMessage.style.display = "none";
   }
 
   if(typeof update === "function") update();
@@ -2185,44 +2202,6 @@ navidadToggle.addEventListener("click", () => {
   filterProducts();
 });
 
-discountCodeInput.addEventListener("input", () => {
-  manualDiscountPercent = 0;
-  discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent, memberCouponPercent);
-  if(loginDiscountPercent === 0){
-    discountMessage.hidden = true;
-    discountMessage.textContent = "";
-  }
-});
-
-applyDiscountBtn.onclick = () => {
-  const code = discountCodeInput.value.trim().toUpperCase();
-  const msgEl = discountMessage;
-
-  if(code === DISCOUNT_CODE){
-    manualDiscountPercent = DISCOUNT_PERCENT;
-    discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent, memberCouponPercent);
-    msgEl.textContent = `Descuento aplicado: ${discountPercent}%`;
-    msgEl.classList.remove("text-danger");
-    msgEl.classList.add("text-success");
-  } else {
-    manualDiscountPercent = 0;
-    discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent, memberCouponPercent);
-    if(loginDiscountPercent > 0){
-      msgEl.textContent = `Descuento por inicio de sesión aplicado: ${loginDiscountPercent}%`;
-      msgEl.classList.remove("text-danger");
-      msgEl.classList.add("text-success");
-    }else{
-      msgEl.textContent = "Código inválido";
-      msgEl.classList.remove("text-success");
-      msgEl.classList.add("text-danger");
-    }
-  }
-
-  msgEl.hidden = false;
-  msgEl.style.display = "block";
-  update();
-};
-
 document.querySelectorAll(".add").forEach(btn=>{
 btn.onclick=()=>{
 let card=btn.closest(".card");
@@ -2300,7 +2279,7 @@ $${formatPrice(sub)}
 
 let discountedTotal = total;
 if(discountPercent > 0){
-  discountedTotal = Math.round(total - cart.reduce((sum, item) => sum + (item.price === item.basePrice ? item.price * item.qty : 0), 0) * discountPercent / 100);
+  discountedTotal = Math.round(total * (100 - discountPercent) / 100);
 }
 
 document.getElementById("total").textContent=formatPrice(discountedTotal);
@@ -2334,19 +2313,19 @@ if(!cart.length){
 let total = cart.reduce((a,b)=>a+b.price*b.qty,0);
 let finalTotal = total;
 if(discountPercent > 0){
-  finalTotal = Math.round(total - cart.reduce((sum, item) => sum + (item.price === item.basePrice ? item.price * item.qty : 0), 0) * discountPercent / 100);
+  finalTotal = Math.round(total * (100 - discountPercent) / 100);
 }
 
 if(window.eltecFirebase){
   const user = window.eltecFirebase.auth.currentUser;
   if(user){
-    const couponToUse = cart.some(item => item.price === item.basePrice) && memberCoupon && memberCoupon.percent > Math.max(loginDiscountPercent, manualDiscountPercent) ? memberCoupon : null;
+    const couponToUse = memberCoupon && memberCoupon.percent > Math.max(memberBasePercent, loginDiscountPercent) ? memberCoupon : null;
     try{
       await window.eltecFirebase.saveProfile({
         name:nombre,
         lastname:apellido
       });
-      const usesLoginDiscount = loginDiscountPercent === 10 && discountPercent === 10 && cart.some(item => item.price === item.basePrice);
+      const usesLoginDiscount = loginDiscountPercent === 10 && discountPercent === 10;
       await window.eltecFirebase.saveOrder({
         customerName:nombre,
         customerLastname:apellido,
@@ -2556,6 +2535,7 @@ function buscar(){
   });
 
   onAuthStateChanged(auth, (user) => {
+    if (window.setMemberStatus) window.setMemberStatus(!!user);
     if (user) {
       signedOut.classList.add("d-none");
       signedIn.classList.remove("d-none");
@@ -2563,9 +2543,11 @@ function buscar(){
       authAvatar.src = user.photoURL || "";
       authAvatar.style.display = user.photoURL ? "block" : "none";
       getDoc(doc(db, "users", user.uid)).then((snapshot)=>{
+        if (auth.currentUser?.uid !== user.uid) return;
         const used = snapshot.exists() && snapshot.data().loginDiscountUsed === true;
         if(window.setLoginDiscount) window.setLoginDiscount(used ? 0 : 10);
       }).catch((error)=>{
+        if (auth.currentUser?.uid !== user.uid) return;
         console.error(error);
         if(window.setLoginDiscount) window.setLoginDiscount(0);
       });
