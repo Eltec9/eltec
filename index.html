@@ -884,6 +884,7 @@ html[data-theme="dark"] .search-suggestions{background:#192538;border-color:#344
 html[data-theme="dark"] .search-suggestions li{color:#e2eaf7}
 html[data-theme="dark"] .search-suggestions small{color:#afc0d8}
 html[data-theme="dark"] .search-suggestions li:hover,html[data-theme="dark"] .search-suggestions li[aria-selected="true"]{background:#304562}
+#cartSyncRetry[hidden]{display:none!important}
 </style>
 </head>
 
@@ -2278,6 +2279,8 @@ html[data-theme="dark"] .search-suggestions li:hover,html[data-theme="dark"] .se
   <h4 class="mb-0">Carrito</h4>
   <button type="button" class="cart-close" onclick="closeCart()" aria-label="Cerrar carrito">×</button>
 </div>
+<p class="small text-muted mb-2" id="cartSyncStatus" role="status">Iniciá sesión para guardar el carrito en tu cuenta.</p>
+<button type="button" id="cartSyncRetry" class="btn btn-sm btn-outline-primary mb-2" hidden>Reintentar sincronización</button>
 <ul id="list" class="list-group mb-3"></ul>
 
 <input class="form-control mb-2" id="name" placeholder="Nombre">
@@ -2394,6 +2397,7 @@ function loadCart(){
 }
 
 function saveCart(){
+  if(window.eltecCartStore){ window.eltecCartStore.save(cart); return; }
   try {
     localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
   } catch (error) {
@@ -2401,6 +2405,8 @@ function saveCart(){
   }
 }
 
+window.eltecGetCart = () => cart.slice();
+window.eltecReplaceCart = items => { cart = items; update(); };
 window.addEventListener("beforeunload", saveCart);
 
 discountMessage.hidden = true;
@@ -2890,6 +2896,7 @@ function buscar(){
 </dialog>
 <script type="module" src="./members.js"></script>
 <script type="module" src="./extras.js"></script>
+<script type="module" src="./cart-sync.js"></script>
 <script src="./search.js"></script>
 </body>
 </html>
