@@ -1,5 +1,13 @@
 # Club Eltec
 
+## Centro de notificaciones
+
+Los avisos se muestran dentro de Mi cuenta. Incluyen el estado actual de los últimos 30 pedidos, ofertas activas, cupones y novedades publicadas. El cliente puede marcarlos como leídos. No se envían notificaciones al teléfono.
+
+Para publicar una novedad, en Firebase Console → Firestore → Datos creá un documento en la colección `storeNews`. Agregá `active` (booleano, true), `title` (string), `body` (string) y `updatedAt` (timestamp). Para ocultarla cambiá `active` a false. Las reglas nuevas de `firestore.rules` permiten leer novedades activas a usuarios registrados. Compará y publicá las reglas como se indica en Activación.
+
+El botón Compartir de cada producto crea un enlace directo a su tarjeta. El modo oscuro se guarda en el navegador de cada visitante.
+
 ## Qué incluye
 
 - Mi cuenta, disponible después de iniciar sesión con Google.

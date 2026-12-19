@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eltec</title>
+<script>
+try {
+  if (localStorage.getItem('eltec-theme') === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
+    document.documentElement.dataset.bsTheme = 'dark';
+  }
+} catch (_) {}
+</script>
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -787,6 +795,84 @@ body:has(.account-dialog[open]){overflow:hidden;}
   .account-benefit{padding:10px;}
 }
 
+
+.extra-tool,.product-share{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  border:1px solid #c7d6e8;background:#fff;color:#174ea6;border-radius:999px;
+  cursor:pointer;font-weight:600;
+}
+.extra-tool{min-height:38px;padding:6px 10px;position:relative;}
+.extra-tool svg,.product-share svg{width:19px;height:19px;}
+.notice-trigger #notificationCount,.notice-tab-count{
+  background:#b42335;color:#fff;border-radius:999px;font-size:10px;padding:2px 5px;line-height:1.2;
+}
+.extra-tool [hidden],.notice-tab-count[hidden]{display:none !important;}
+.catalog-grid .product-share{
+  position:absolute;top:7px;left:7px;z-index:3;width:34px;height:34px;padding:0;
+  box-shadow:0 2px 6px rgba(25,65,120,.12);
+}
+.notice-heading{display:flex;align-items:start;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.notice-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.notice-list li{border:1px solid #dce5f1;border-radius:13px;padding:12px;background:#fff;}
+.notice-list li.unread{background:#edf4ff;border-color:#b9d1f1;}
+.notice-list button{border:0;background:transparent;text-align:left;width:100%;color:inherit;padding:0;}
+.notice-list strong,.notice-list small{display:block;}
+.notice-list small{color:#526681;margin-top:3px;}
+.share-dialog{
+  width:min(440px,calc(100% - 24px));border:1px solid #dce5f1;border-radius:20px;
+  padding:20px;background:#fff;color:#203b60;box-shadow:0 10px 35px rgba(15,23,42,.2);
+}
+.share-dialog::backdrop{background:rgba(15,23,42,.45);}
+.share-heading,.share-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.share-heading h2{font-size:1.35rem;font-weight:700;margin:0;}
+.share-heading button{border:0;border-radius:50%;width:34px;height:34px;background:#edf4ff;color:#174ea6;font-size:20px;}
+.share-dialog label{font-weight:600;font-size:.9rem;}
+.share-actions{margin-top:12px;}
+.share-actions .store-apply,.share-actions a{flex:1;text-align:center;padding:9px;border-radius:12px;text-decoration:none;}
+.share-actions a{background:#087f46;color:#fff;font-weight:600;}
+#shareStatus,#noticeStatus{font-size:.9rem;margin:8px 0 0;}
+html[data-theme="dark"] body{background:#101827;color:#e2eaf7;}
+html[data-theme="dark"] .auth-bar,html[data-theme="dark"] .store-menu,
+html[data-theme="dark"] .catalog-grid .product-card,html[data-theme="dark"] .cart-panel,
+html[data-theme="dark"] .account-topbar,html[data-theme="dark"] .mobile-store-nav,
+html[data-theme="dark"] .share-dialog,html[data-theme="dark"] .account-dialog .account-panel,
+html[data-theme="dark"] .notice-list li{background:#192538;color:#e2eaf7;border-color:#34445d;}
+html[data-theme="dark"] .store-discount,html[data-theme="dark"] .account-dialog{
+  background:#142033;color:#e2eaf7;border-color:#34445d;
+}
+html[data-theme="dark"] .catalog-grid .carousel,html[data-theme="dark"] .catalog-grid .card-img-top,
+html[data-theme="dark"] .catalog-grid .carousel-item img{background:#fff;}
+html[data-theme="dark"] .store-discount h4,html[data-theme="dark"] .store-menu h3,
+html[data-theme="dark"] .catalog-heading h2,html[data-theme="dark"] .catalog-grid .card-body h6,
+html[data-theme="dark"] .catalog-grid .price,html[data-theme="dark"] .account-panel-heading h2,
+html[data-theme="dark"] .account-benefit h3,html[data-theme="dark"] .account-quick-title,
+html[data-theme="dark"] .store-menu .form-label,html[data-theme="dark"] .store-discount .form-label{color:#d9e8ff;}
+html[data-theme="dark"] .store-discount p,html[data-theme="dark"] .catalog-heading p,
+html[data-theme="dark"] .account-panel-heading p,html[data-theme="dark"] .member-empty,
+html[data-theme="dark"] .notice-list small,html[data-theme="dark"] .text-muted{color:#afc0d8 !important;}
+html[data-theme="dark"] .extra-tool,html[data-theme="dark"] .product-share,
+html[data-theme="dark"] .account-back,html[data-theme="dark"] .account-trigger,
+html[data-theme="dark"] .member-row button,html[data-theme="dark"] .account-quick-links button,
+html[data-theme="dark"] .section-toggle-button{
+  background:#23334c;color:#cfe2ff;border-color:#425777;
+}
+html[data-theme="dark"] .account-benefit{background:#223754;border-color:#425777;}
+html[data-theme="dark"] .account-benefit:nth-child(2){background:#1c3934;border-color:#31574b;}
+html[data-theme="dark"] .account-benefit-number{color:#a7caff;}
+html[data-theme="dark"] .account-benefit:nth-child(2) .account-benefit-number{color:#9ce3c3;}
+html[data-theme="dark"] .account-benefit p{color:#b8cae2;}
+html[data-theme="dark"] .account-tabs button{color:#c2d3ea;}
+html[data-theme="dark"] .account-tabs button:hover,html[data-theme="dark"] .account-quick-links button:hover,
+html[data-theme="dark"] .extra-tool:hover{background:#304562;color:#e2eaf7;}
+html[data-theme="dark"] .account-tabs button[aria-selected="true"],
+html[data-theme="dark"] .notice-list li.unread{background:#263d60;border-color:#45628a;color:#e2eaf7;}
+html[data-theme="dark"] .mobile-store-nav a,html[data-theme="dark"] .mobile-store-nav button{color:#cfe2ff;}
+html[data-theme="dark"] .form-control,html[data-theme="dark"] .catalog-grid .qty-input{
+  background:#142033;color:#e2eaf7;border-color:#425777;
+}
+html[data-theme="dark"] .form-control::placeholder{color:#a8bad2;}
+@media(max-width:480px){.auth-bar{flex-wrap:wrap;}.extra-tool{padding:6px 8px;}}
+
 </style>
 </head>
 
@@ -820,6 +906,7 @@ body:has(.account-dialog[open]){overflow:hidden;}
     <img id="authAvatar" class="auth-avatar" alt="">
     <span id="authName" class="auth-name"></span>
     <button type="button" class="account-trigger" id="accountButton" hidden>Mi cuenta</button>
+    <button type="button" class="extra-tool notice-trigger" id="notificationsButton" aria-label="Abrir notificaciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 20a2 2 0 0 0 4 0"/></svg><span id="notificationCount" hidden>0</span></button>
     <button type="button" class="google-signout" id="googleSignOutBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M16 17l5-5-5-5M21 12H9"/>
@@ -828,6 +915,7 @@ body:has(.account-dialog[open]){overflow:hidden;}
       <span>Cerrar sesión</span>
     </button>
   </div>
+  <button type="button" id="themeToggle" class="extra-tool" aria-label="Activar modo oscuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span>Tema</span></button>
   <span id="authStatus" class="auth-status"></span>
 </div>
 
@@ -846,6 +934,7 @@ body:has(.account-dialog[open]){overflow:hidden;}
         <button type="button" role="tab" id="tab-favorites" data-account-tab="favorites" aria-controls="panel-favorites" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.7c0 4.4-8.8 10.3-8.8 10.3S3.2 13.1 3.2 8.7a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9z"/></svg><span>Favoritos</span></button>
         <button type="button" role="tab" id="tab-offers" data-account-tab="offers" aria-controls="panel-offers" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13 13 20 3 10V3h7z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg><span>Ofertas</span></button>
         <button type="button" role="tab" id="tab-coupons" data-account-tab="coupons" aria-controls="panel-coupons" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v3m0 3v2m0 2v1"/></svg><span>Cupones</span></button>
+      <button type="button" role="tab" id="tab-notices" data-account-tab="notices" aria-controls="panel-notices" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 20a2 2 0 0 0 4 0"/></svg><span>Avisos</span><span class="notice-tab-count" id="noticeTabCount" hidden>0</span></button>
       </nav>
     </aside>
     <main class="account-main">
@@ -878,6 +967,14 @@ body:has(.account-dialog[open]){overflow:hidden;}
       <section class="account-panel" id="panel-coupons" role="tabpanel" aria-labelledby="tab-coupons" hidden>
         <div class="account-panel-heading"><h2>Cupones personales</h2><p>Consultá y usá los cupones asignados a tu cuenta.</p></div>
         <div id="accountCoupons"></div>
+      </section>
+<section class="account-panel" id="panel-notices" role="tabpanel" aria-labelledby="tab-notices" hidden>
+        <div class="account-panel-heading notice-heading">
+          <div><h2>Notificaciones</h2><p>Novedades y cambios de tus pedidos dentro de Eltec.</p></div>
+          <button type="button" id="markAllNotices" class="account-trigger">Marcar todo leído</button>
+        </div>
+        <p id="noticeStatus" role="status"></p>
+        <ul id="noticeList" class="notice-list"></ul>
       </section>
     </main>
   </div>
@@ -2767,6 +2864,18 @@ function buscar(){
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
+<dialog id="shareDialog" class="share-dialog" aria-labelledby="shareTitle">
+  <div class="share-heading"><h2 id="shareTitle">Compartir producto</h2><button type="button" id="closeShare" aria-label="Cerrar">×</button></div>
+  <p id="shareProductName"></p>
+  <label for="shareUrl">Enlace del producto</label>
+  <input id="shareUrl" class="form-control" readonly>
+  <div class="share-actions">
+    <button type="button" id="copyShare" class="store-apply">Copiar enlace</button>
+    <a id="whatsappShare" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+  <p id="shareStatus" role="status"></p>
+</dialog>
 <script type="module" src="./members.js"></script>
+<script type="module" src="./extras.js"></script>
 </body>
 </html>
