@@ -17,7 +17,9 @@ function start() {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'member-favorite';
-    button.textContent = '♡ Favorito';
+    button.textContent = '♡';
+    button.setAttribute('aria-label', 'Guardar favorito');
+    button.title = 'Guardar favorito';
     button.setAttribute('aria-pressed', 'false');
     const badge = document.createElement('div');
     badge.className = 'member-price-badge';
@@ -71,7 +73,9 @@ function start() {
   function renderFavorites() {
     for (const [id, entry] of cards) {
       const selected = favorites.has(id);
-      entry.button.textContent = selected ? '♥ Guardado' : '♡ Favorito';
+      entry.button.textContent = selected ? '♥' : '♡';
+      entry.button.setAttribute('aria-label', selected ? 'Quitar de favoritos' : 'Guardar favorito');
+      entry.button.title = selected ? 'Quitar de favoritos' : 'Guardar favorito';
       entry.button.setAttribute('aria-pressed', String(selected));
     }
     favoritesList.replaceChildren();
