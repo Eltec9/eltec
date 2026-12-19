@@ -59,6 +59,40 @@
 @media (prefers-reduced-motion:reduce){
   .google-signin{transition:none;}
 }
+.google-signout{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:40px;
+  padding:8px 15px;
+  border:1px solid #d5dce6;
+  border-radius:999px;
+  background:#fff;
+  color:#475569;
+  font:600 14px/1.3 system-ui, sans-serif;
+  box-shadow:0 2px 7px rgba(15, 23, 42, .08);
+  cursor:pointer;
+  transition:background .18s, color .18s, border-color .18s, box-shadow .18s;
+}
+.google-signout svg{
+  width:18px;
+  height:18px;
+  flex:none;
+}
+.google-signout:hover{
+  background:#fff1f2;
+  color:#b42335;
+  border-color:#f2b8c0;
+  box-shadow:0 3px 10px rgba(180, 35, 53, .12);
+}
+.google-signout:focus-visible{
+  outline:3px solid #64748b;
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion:reduce){
+  .google-signout{transition:none;}
+}
 .auth-user{
   display:flex;
   align-items:center;
@@ -279,7 +313,13 @@ body.cart-open .carousel-control-next {
   <div id="authSignedIn" class="d-none auth-user">
     <img id="authAvatar" class="auth-avatar" alt="">
     <span id="authName" class="auth-name"></span>
-    <button type="button" class="btn btn-outline-secondary btn-sm" id="googleSignOutBtn">Cerrar sesión</button>
+    <button type="button" class="google-signout" id="googleSignOutBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M16 17l5-5-5-5M21 12H9"/>
+        <path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/>
+      </svg>
+      <span>Cerrar sesión</span>
+    </button>
   </div>
   <span id="authStatus" class="auth-status"></span>
 </div>
