@@ -100,14 +100,31 @@ padding:3px 7px;font-size:12px;
 .cart-panel{
 position:fixed;top:0;right:-350px;width:350px;height:100%;
 background:white;transition:.3s;padding:15px;overflow:auto;
+box-sizing:border-box;z-index:1001;
 }
 .cart-panel.open{right:0;}
 
 .overlay{
 position:fixed;top:0;left:0;width:100%;height:100%;
 background:rgba(0,0,0,0.4);display:none;
+z-index:1000;
 }
 .overlay.show{display:block;}
+
+.cart-close{
+  border:0;
+  background:transparent;
+  font-size:28px;
+  line-height:1;
+  padding:0 4px;
+  cursor:pointer;
+}
+
+.cart-float{z-index:999;}
+
+@media (max-width:400px){
+  .cart-panel{width:min(350px,100%);right:-100%;}
+}
 
 .image-modal{
   position:fixed;
@@ -1427,7 +1444,10 @@ body.cart-open .carousel-control-next {
 </div>
 
 <div class="cart-panel" id="panel">
-<h4>Carrito</h4>
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h4 class="mb-0">Carrito</h4>
+  <button type="button" class="cart-close" onclick="closeCart()" aria-label="Cerrar carrito">×</button>
+</div>
 <ul id="list" class="list-group mb-3"></ul>
 
 <input class="form-control mb-2" id="name" placeholder="Nombre">
@@ -1745,6 +1765,12 @@ panel.classList.remove("open");
 overlay.classList.remove("show");
 document.body.classList.remove("cart-open");
 }
+
+document.addEventListener("keydown", function(event){
+  if(event.key === "Escape" && panel.classList.contains("open")){
+    closeCart();
+  }
+});
 
 function openImageModal(src, alt){
   const modal = document.getElementById("imageModal");
