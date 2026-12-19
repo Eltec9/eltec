@@ -687,6 +687,106 @@ body.cart-open .carousel-control-next {
   .catalog-grid .member-favorite{width:32px;height:32px;top:5px;right:5px;font-size:19px;}
 }
 
+
+/* Área personal a pantalla completa */
+.account-dialog{
+  position:fixed;inset:0;width:100%;height:100vh;height:100dvh;
+  max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;
+  background:#f3f6fb;color:#203b60;box-shadow:none;overflow:auto;text-align:left;
+}
+.account-dialog[open]{display:block;}
+body:has(.account-dialog[open]){overflow:hidden;}
+.account-topbar{
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:14px clamp(16px, 4vw, 52px);background:#fff;border-bottom:1px solid #dce5f1;
+}
+.account-brand{display:flex;align-items:center;gap:12px;}
+.account-brand strong{font-size:1.35rem;letter-spacing:.07em;color:#1756b0;}
+.account-brand span{border-left:1px solid #d4deec;padding-left:12px;color:#526681;font-size:.9rem;}
+.account-back{
+  border:1px solid #c7d6e8;border-radius:999px;background:#fff;color:#174ea6;
+  font-weight:600;padding:9px 15px;white-space:nowrap;
+}
+.account-back:hover{background:#edf4ff;}
+.account-layout{
+  display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;
+  max-width:1320px;margin:0 auto;padding:clamp(16px, 3vw, 40px);
+}
+.account-sidebar{align-self:start;position:sticky;top:90px;}
+.account-nav-label,.account-eyebrow{font-size:.72rem;font-weight:750;letter-spacing:.13em;margin:0;}
+.account-nav-label{color:#627995;padding:0 12px 10px;}
+.account-tabs{display:flex;flex-direction:column;gap:5px;}
+.account-tabs button,.account-quick-links button{
+  display:flex;align-items:center;gap:11px;border:1px solid transparent;
+  background:transparent;color:#36516f;font-weight:600;text-align:left;border-radius:12px;padding:12px;
+}
+.account-tabs svg,.account-quick-links svg{width:21px;height:21px;flex:none;}
+.account-tabs button:hover,.account-quick-links button:hover{background:#e7effc;}
+.account-tabs button[aria-selected="true"]{background:#dceaff;color:#164c9c;border-color:#c4d9f7;}
+.account-main{min-width:0;}
+.account-hero{
+  position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;
+  min-height:150px;padding:clamp(20px, 4vw, 36px);border-radius:22px;
+  background:linear-gradient(120deg,#103e83,#1761c5 65%,#3688dd);color:#fff;
+  box-shadow:0 7px 20px rgba(23, 75, 148, .16);
+}
+.account-hero::after{
+  content:"";position:absolute;right:-55px;top:-95px;width:235px;height:235px;
+  border:30px solid rgba(255,255,255,.08);border-radius:50%;pointer-events:none;
+}
+.account-avatar{
+  display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:20px;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);
+  color:#fff;font-size:1.8rem;font-weight:700;
+}
+.account-eyebrow{color:#d8eaff;}
+.account-hero h1{font-size:clamp(1.7rem, 4vw, 2.6rem);font-weight:750;margin:3px 0;}
+.account-hero #accountIdentity{margin:0;color:#e3efff;overflow-wrap:anywhere;}
+.account-notice:empty{display:none;}
+.account-notice{margin:12px 0;color:#24528c;}
+.account-dialog .account-panel{
+  margin:20px 0 0;padding:clamp(16px, 3vw, 26px);border:1px solid #dce5f1;
+  background:#fff;border-radius:20px;box-shadow:0 3px 14px rgba(25,65,120,.05);
+}
+.account-panel[hidden]{display:none !important;}
+.account-panel-heading h2{font-size:1.55rem;font-weight:700;margin:0;color:#183b67;}
+.account-panel-heading p{color:#526681;margin:4px 0 18px;}
+.account-benefits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.account-benefit{border:1px solid #d7e5f8;border-radius:15px;padding:16px;background:#f1f6ff;}
+.account-benefit:nth-child(2){background:#f2f8f5;border-color:#d4e9dd;}
+.account-benefit-number{font-size:1.8rem;font-weight:750;color:#1756b0;line-height:1;}
+.account-benefit:nth-child(2) .account-benefit-number{color:#19714d;}
+.account-benefit h3,.account-quick-title{font-size:1rem;font-weight:700;margin:8px 0 3px;}
+.account-benefit p{color:#526681;font-size:.9rem;margin:0;}
+.account-quick-title{margin:20px 0 10px;}
+.account-quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.account-quick-links button{border-color:#dce5f1;background:#fff;}
+.account-quick-links button span:last-child{margin-left:auto;color:#52729a;}
+.account-dialog .member-row{padding:12px 0;border-bottom:1px solid #e6edf6;}
+.account-dialog .member-row:last-child{border-bottom:0;}
+@media(max-width:767px){
+  .account-topbar{padding:10px 12px;}
+  .account-brand span{display:none;}
+  .account-back{font-size:.85rem;padding:8px 11px;}
+  .account-layout{display:flex;flex-direction:column;gap:12px;padding:12px;}
+  .account-sidebar{position:static;align-self:stretch;order:1;}
+  .account-nav-label{display:none;}
+  .account-tabs{flex-direction:row;overflow-x:auto;gap:4px;}
+  .account-tabs button{flex:1;justify-content:center;padding:9px 7px;font-size:.78rem;gap:4px;}
+  .account-tabs svg{width:17px;height:17px;}
+  .account-main{display:contents;}
+  .account-hero{order:0;min-height:105px;padding:15px;gap:12px;border-radius:16px;}
+  .account-avatar{width:46px;height:46px;border-radius:14px;font-size:1.35rem;}
+  .account-notice{order:2;}
+  .account-dialog .account-panel{order:3;margin:0;padding:15px;border-radius:16px;}
+  .account-quick-links{grid-template-columns:1fr;}
+}
+@media(max-width:400px){
+  .account-tabs button{flex-direction:column;gap:2px;}
+  .account-benefits{gap:7px;}
+  .account-benefit{padding:10px;}
+}
+
 </style>
 </head>
 
@@ -732,16 +832,55 @@ body.cart-open .carousel-control-next {
 </div>
 
 <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle">
-  <div class="account-heading">
-    <div><h2 id="accountTitle">Mi cuenta</h2><p id="accountIdentity"></p></div>
-    <button type="button" id="closeAccount" class="account-close" aria-label="Cerrar cuenta">×</button>
+  <header class="account-topbar">
+    <div class="account-brand"><strong>ELTEC</strong><span>Área personal</span></div>
+    <button type="button" id="closeAccount" class="account-back">
+      <span aria-hidden="true">←</span> Volver a la tienda
+    </button>
+  </header>
+  <div class="account-layout">
+    <aside class="account-sidebar">
+      <p class="account-nav-label">MI CUENTA</p>
+      <nav class="account-tabs" role="tablist" aria-label="Secciones de mi cuenta" aria-orientation="vertical">
+        <button type="button" role="tab" id="tab-overview" data-account-tab="overview" aria-controls="panel-overview" aria-selected="true" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg><span>Resumen</span></button>
+        <button type="button" role="tab" id="tab-favorites" data-account-tab="favorites" aria-controls="panel-favorites" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.7c0 4.4-8.8 10.3-8.8 10.3S3.2 13.1 3.2 8.7a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9z"/></svg><span>Favoritos</span></button>
+        <button type="button" role="tab" id="tab-offers" data-account-tab="offers" aria-controls="panel-offers" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13 13 20 3 10V3h7z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg><span>Ofertas</span></button>
+        <button type="button" role="tab" id="tab-coupons" data-account-tab="coupons" aria-controls="panel-coupons" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v3m0 3v2m0 2v1"/></svg><span>Cupones</span></button>
+      </nav>
+    </aside>
+    <main class="account-main">
+      <div class="account-hero">
+        <div class="account-avatar" id="accountInitial" aria-hidden="true">E</div>
+        <div><p class="account-eyebrow">CLUB ELTEC</p><h1 id="accountTitle">Mi cuenta</h1><p id="accountIdentity"></p></div>
+      </div>
+      <p id="accountStatus" role="status" class="account-notice"></p>
+      <section class="account-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="account-panel-heading"><h2>Resumen</h2><p>Todos tus beneficios en un mismo lugar.</p></div>
+        <div class="account-benefits">
+          <article class="account-benefit"><span class="account-benefit-number">5%</span><h3>Descuento permanente</h3><p>En todas tus compras con tu cuenta.</p></article>
+          <article class="account-benefit"><span class="account-benefit-number">10%</span><h3>Bienvenida</h3><p>En tu primera compra, si está disponible.</p></article>
+        </div>
+        <h3 class="account-quick-title">Explorar tu cuenta</h3>
+        <div class="account-quick-links">
+          <button type="button" data-account-tab="favorites"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.7c0 4.4-8.8 10.3-8.8 10.3S3.2 13.1 3.2 8.7a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9z"/></svg><span>Favoritos</span><span aria-hidden="true">→</span></button>
+          <button type="button" data-account-tab="offers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13 13 20 3 10V3h7z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg><span>Ofertas</span><span aria-hidden="true">→</span></button>
+          <button type="button" data-account-tab="coupons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v4a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v3m0 3v2m0 2v1"/></svg><span>Cupones</span><span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <section class="account-panel" id="panel-favorites" role="tabpanel" aria-labelledby="tab-favorites" hidden>
+        <div class="account-panel-heading"><h2>Mis favoritos</h2><p>Los productos que guardaste en tu cuenta.</p></div>
+        <div id="accountFavorites"></div>
+      </section>
+      <section class="account-panel" id="panel-offers" role="tabpanel" aria-labelledby="tab-offers" hidden>
+        <div class="account-panel-heading"><h2>Ofertas exclusivas</h2><p>Precios especiales disponibles para miembros.</p></div>
+        <div id="accountOffers"></div>
+      </section>
+      <section class="account-panel" id="panel-coupons" role="tabpanel" aria-labelledby="tab-coupons" hidden>
+        <div class="account-panel-heading"><h2>Cupones personales</h2><p>Consultá y usá los cupones asignados a tu cuenta.</p></div>
+        <div id="accountCoupons"></div>
+      </section>
+    </main>
   </div>
-  <p id="accountStatus" role="status"></p>
-  <section><h3>Mis favoritos</h3><div id="accountFavorites"></div></section>
-  <section><h3>Ofertas exclusivas</h3><div id="accountOffers"></div></section>
-  <section><h3>Cupones personales</h3><div id="accountCoupons"></div></section>
-  <section><h3>Beneficio permanente</h3><p>5% de descuento en todas las compras con tu cuenta.</p></section>
-  <section><h3>Descuento de bienvenida</h3><p>El descuento de inicio de sesión se aplica automáticamente cuando está disponible.</p></section>
 </dialog>
 
 <!-- CÓDIGO DE DESCUENTO -->

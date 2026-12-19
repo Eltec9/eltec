@@ -98,7 +98,42 @@ function start() {
     if (typeof window.update === 'function') window.update();
   }
   window.getMemberPrice = (id, base) => uid && offers.has(id) ? offers.get(id) : base;
-  accountButton.addEventListener('click', () => { status.textContent = ''; dialog.showModal(); });
+  const tabButtons = [...dialog.querySelectorAll('[role="tab"]')];
+  const panels = [...dialog.querySelectorAll('[role="tabpanel"]')];
+  function selectTab(key, focus = false) {
+    const selected = tabButtons.find(button => button.dataset.accountTab === key);
+    if (!selected) return;
+    tabButtons.forEach(button => {
+      const active = button === selected;
+      button.setAttribute('aria-selected', String(active));
+      button.tabIndex = active ? 0 : -1;
+    });
+    panels.forEach(panel => { panel.hidden = panel.id !== 'panel-' + key; });
+    dialog.scrollTop = 0;
+    if (focus) selected.focus();
+  }
+  dialog.querySelectorAll('[data-account-tab]').forEach(button => {
+    button.addEventListener('click', () => selectTab(button.dataset.accountTab, button.getAttribute('role') !== 'tab'));
+  });
+  const compactAccount = window.matchMedia('(max-width: 767px)');
+  const setTabOrientation = () => dialog.querySelector('[role="tablist"]').setAttribute('aria-orientation', compactAccount.matches ? 'horizontal' : 'vertical');
+  setTabOrientation();
+  compactAccount.addEventListener('change', setTabOrientation);
+  tabButtons.forEach((button, index) => button.addEventListener('keydown', event => {
+    let next;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabButtons.length;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index + tabButtons.length - 1) % tabButtons.length;
+    if (event.key === 'Home') next = 0;
+    if (event.key === 'End') next = tabButtons.length - 1;
+    if (next == null) return;
+    event.preventDefault();
+    selectTab(tabButtons[next].dataset.accountTab, true);
+  }));
+  accountButton.addEventListener('click', () => {
+    status.textContent = '';
+    selectTab('overview');
+    dialog.showModal();
+  });
   document.getElementById('closeAccount').addEventListener('click', () => dialog.close());
 
   function watchUser(user) {
@@ -108,7 +143,9 @@ function start() {
     favorites = new Set();
     offers = new Map();
     accountButton.hidden = !uid;
-    document.getElementById('accountIdentity').textContent = user ? (user.displayName || user.email || 'Cliente') : '';
+    const identity = user ? (user.displayName || user.email || 'Cliente') : '';
+    document.getElementById('accountIdentity').textContent = identity;
+    document.getElementById('accountInitial').textContent = (Array.from(identity.trim())[0] || 'E').toLocaleUpperCase('es');
     if (dialog.open) dialog.close();
     if (window.setMemberCoupon) window.setMemberCoupon(null);
     renderFavorites();
