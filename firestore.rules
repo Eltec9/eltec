@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    match /users/{uid} {
+      allow read, write: if owner(uid);
+      match /orders/{orderId} {
+        allow read, write: if owner(uid);
+      }
+    }
+    match /memberOffers/{productId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /memberCoupons/{uid}/codes/{couponId} {
+      allow read: if owner(uid);
+      allow create, delete: if false;
+      allow update: if owner(uid)
+        && resource.data.active == true
+        && resource.data.get('usedAt', null) == null
+        && (resource.data.get('expiresAt', null) == null || resource.data.expiresAt > request.time)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedAt'])
+        && request.resource.data.usedAt == request.time;
+    }
+  }
+}

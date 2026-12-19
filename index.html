@@ -584,6 +584,44 @@ body.cart-open .carousel-control-next {
 @media (prefers-reduced-motion:reduce){
   .whatsapp-contact,.cart-panel{transition:none;}
 }
+.account-trigger,.member-favorite,.member-row button{
+  border:1px solid #c7d6e8;
+  border-radius:999px;
+  background:#fff;
+  color:#174ea6;
+  font-weight:600;
+  padding:8px 14px;
+}
+.account-trigger[hidden],.member-price-badge[hidden]{display:none !important;}
+.account-trigger:hover,.member-favorite:hover,.member-row button:hover{background:#edf4ff;}
+.catalog-grid .member-favorite{margin:2px 0 10px;min-height:36px;font-size:.85rem;}
+.member-favorite[aria-pressed="true"]{color:#ad2450;border-color:#e5b0c2;background:#fff1f5;}
+.member-price-badge{
+  color:#14633c;background:#e9f8ef;border-radius:9px;
+  padding:5px 9px;font-size:.85rem;font-weight:700;margin-bottom:8px;
+}
+.account-dialog{
+  width:min(600px, calc(100% - 24px));max-height:85vh;max-height:85dvh;
+  border:1px solid #dbe5f3;border-radius:22px;padding:22px;
+  color:#233e60;background:#fff;box-shadow:0 14px 50px rgba(18,48,85,.22);
+}
+.account-dialog::backdrop{background:rgba(15,23,42,.45);}
+.account-heading{display:flex;justify-content:space-between;align-items:start;gap:12px;}
+.account-heading h2{font-size:1.6rem;margin:0;font-weight:700;}
+.account-heading p,.member-empty{color:#526681;margin:4px 0;}
+.account-close{border:0;background:#edf4ff;border-radius:50%;width:38px;height:38px;font-size:22px;}
+.account-dialog section{margin-top:18px;border-top:1px solid #dbe5f3;padding-top:14px;}
+.account-dialog h3{font-size:1.1rem;font-weight:700;margin-bottom:8px;}
+.member-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;}
+.member-row button{white-space:nowrap;font-size:.85rem;}
+.account-dialog button:focus-visible,.member-favorite:focus-visible,.account-trigger:focus-visible{
+  outline:3px solid #2563eb;outline-offset:2px;
+}
+@media(max-width:480px){
+  .auth-user{gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+  .account-trigger{padding:7px 10px;font-size:.85rem;}
+  .account-dialog{padding:16px;}
+}
 </style>
 </head>
 
@@ -616,6 +654,7 @@ body.cart-open .carousel-control-next {
   <div id="authSignedIn" class="d-none auth-user">
     <img id="authAvatar" class="auth-avatar" alt="">
     <span id="authName" class="auth-name"></span>
+    <button type="button" class="account-trigger" id="accountButton" hidden>Mi cuenta</button>
     <button type="button" class="google-signout" id="googleSignOutBtn">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path d="M16 17l5-5-5-5M21 12H9"/>
@@ -626,6 +665,18 @@ body.cart-open .carousel-control-next {
   </div>
   <span id="authStatus" class="auth-status"></span>
 </div>
+
+<dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle">
+  <div class="account-heading">
+    <div><h2 id="accountTitle">Mi cuenta</h2><p id="accountIdentity"></p></div>
+    <button type="button" id="closeAccount" class="account-close" aria-label="Cerrar cuenta">×</button>
+  </div>
+  <p id="accountStatus" role="status"></p>
+  <section><h3>Mis favoritos</h3><div id="accountFavorites"></div></section>
+  <section><h3>Ofertas exclusivas</h3><div id="accountOffers"></div></section>
+  <section><h3>Cupones personales</h3><div id="accountCoupons"></div></section>
+  <section><h3>Descuento de bienvenida</h3><p>El descuento de inicio de sesión se aplica automáticamente cuando está disponible.</p></section>
+</dialog>
 
 <!-- CÓDIGO DE DESCUENTO -->
 <div class="container my-4">
@@ -723,7 +774,7 @@ body.cart-open .carousel-control-next {
 </div>
 <small class="color-selected-label text-muted">Color seleccionado: Negro</small>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-base-name="Auriculares Inalámbricos" data-name="Auriculares Inalámbricos (Negro)" data-price="8500" data-img="img/AuricularesA6S.jpeg">Agregar</button>
+<button data-product-id="p001" class="btn btn-primary add" data-base-name="Auriculares Inalámbricos" data-name="Auriculares Inalámbricos (Negro)" data-price="8500" data-img="img/AuricularesA6S.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 5 -->
@@ -759,7 +810,7 @@ body.cart-open .carousel-control-next {
 </div>
 <small class="color-selected-label text-muted">Color seleccionado: Negro</small>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-base-name="Camara foco" data-name="Camara foco (Negro)" data-price="30000" data-img="img/camarafoco.jpeg">Agregar</button>
+<button data-product-id="p002" class="btn btn-primary add" data-base-name="Camara foco" data-name="Camara foco (Negro)" data-price="30000" data-img="img/camarafoco.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 6 -->
@@ -807,7 +858,7 @@ body.cart-open .carousel-control-next {
 </div>
 <small class="color-selected-label text-muted">Color seleccionado: Negro</small>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-base-name="Auriculares P9" data-name="Auriculares P9 (Negro)" data-price="10000" data-img="img/P9.jpeg">Agregar</button>
+<button data-product-id="p003" class="btn btn-primary add" data-base-name="Auriculares P9" data-name="Auriculares P9 (Negro)" data-price="10000" data-img="img/P9.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 8 -->
@@ -852,7 +903,7 @@ body.cart-open .carousel-control-next {
 </div>
 <small class="color-selected-label text-muted">Color seleccionado: Negro</small>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-base-name="Joystick PS4" data-name="Joystick PS4 (Negro)" data-price="33000" data-img="img/Joystickps4.jpeg">Agregar</button>
+<button data-product-id="p004" class="btn btn-primary add" data-base-name="Joystick PS4" data-name="Joystick PS4 (Negro)" data-price="33000" data-img="img/Joystickps4.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 10 -->
@@ -880,7 +931,7 @@ body.cart-open .carousel-control-next {
 <h6>Cargador Samsung</h6>
 <p class="price">$10.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cargador Samsung" data-price="10500" data-img="img/CargadorSamsung1.jpeg">Agregar</button>
+<button data-product-id="p005" class="btn btn-primary add" data-name="Cargador Samsung" data-price="10500" data-img="img/CargadorSamsung1.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 24 -->
@@ -908,7 +959,7 @@ body.cart-open .carousel-control-next {
 <h6>Plancha de pelo</h6>
 <p class="price">$19.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Plancha de pelo" data-price="19500" data-img="img/planchadepelo.jpeg">Agregar</button>
+<button data-product-id="p006" class="btn btn-primary add" data-name="Plancha de pelo" data-price="19500" data-img="img/planchadepelo.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 12 -->
@@ -940,7 +991,7 @@ body.cart-open .carousel-control-next {
 <h6>Mousepad</h6>
 <p class="price">$3.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Mousepad" data-price="3500" data-img="img/mousepad.png">Agregar</button>
+<button data-product-id="p007" class="btn btn-primary add" data-name="Mousepad" data-price="3500" data-img="img/mousepad.png">Agregar</button>
 </div></div></div>
 
 <!-- 13 -->
@@ -968,7 +1019,7 @@ body.cart-open .carousel-control-next {
 <h6>Balanza de baño</h6>
 <p class="price">$17.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Balanza de baño" data-price="17500" data-img="img/Balanzadebaño.jpeg">Agregar</button>
+<button data-product-id="p008" class="btn btn-primary add" data-name="Balanza de baño" data-price="17500" data-img="img/Balanzadebaño.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 24 -->
@@ -996,7 +1047,7 @@ body.cart-open .carousel-control-next {
 <h6>Mouse óptico</h6>
 <p class="price">$4.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Mouse óptico" data-price="4500" data-img="img/mouseoptico.jpeg">Agregar</button>
+<button data-product-id="p009" class="btn btn-primary add" data-name="Mouse óptico" data-price="4500" data-img="img/mouseoptico.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 24 -->
@@ -1024,7 +1075,7 @@ body.cart-open .carousel-control-next {
 <h6>Pava eléctrica</h6>
 <p class="price">$26.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Pava eléctrica" data-price="26000" data-img="img/pavaelectrica.jpeg">Agregar</button>
+<button data-product-id="p010" class="btn btn-primary add" data-name="Pava eléctrica" data-price="26000" data-img="img/pavaelectrica.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 24 -->
@@ -1052,7 +1103,7 @@ body.cart-open .carousel-control-next {
 <h6>Cargador para auto</h6>
 <p class="price">$6.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cargador para auto" data-price="6500" data-img="img/cargadorparaauto.jpeg">Agregar</button>
+<button data-product-id="p011" class="btn btn-primary add" data-name="Cargador para auto" data-price="6500" data-img="img/cargadorparaauto.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 24 -->
@@ -1080,7 +1131,7 @@ body.cart-open .carousel-control-next {
 <h6>Cable USB a Lightning</h6>
 <p class="price">$6.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cable USB a Lightning" data-price="6000" data-img="img/usbalightning.jpeg">Agregar</button>
+<button data-product-id="p012" class="btn btn-primary add" data-name="Cable USB a Lightning" data-price="6000" data-img="img/usbalightning.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 15 -->
@@ -1108,7 +1159,7 @@ body.cart-open .carousel-control-next {
 <h6>Linterna recargable</h6>
 <p class="price">$5.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Linterna recargable" data-price="5500" data-img="img/Linternarecargable.jpeg">Agregar</button>
+<button data-product-id="p013" class="btn btn-primary add" data-name="Linterna recargable" data-price="5500" data-img="img/Linternarecargable.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 16 -->
@@ -1140,7 +1191,7 @@ body.cart-open .carousel-control-next {
 <h6>Parlante</h6>
 <p class="price">$12.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Parlante" data-price="12000" data-img="img/parlantess.jpeg">Agregar</button>
+<button data-product-id="p014" class="btn btn-primary add" data-name="Parlante" data-price="12000" data-img="img/parlantess.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 17 -->
@@ -1171,7 +1222,7 @@ body.cart-open .carousel-control-next {
 <h6>4 pilas AAA</h6>
 <p class="price">$1.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="4 pilas AAA" data-price="1500" data-img="img/4pilasAAA2.jpeg">Agregar</button>
+<button data-product-id="p015" class="btn btn-primary add" data-name="4 pilas AAA" data-price="1500" data-img="img/4pilasAAA2.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 24 -->
@@ -1199,7 +1250,7 @@ body.cart-open .carousel-control-next {
 <h6>Teclado</h6>
 <p class="price">$8.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Teclado" data-price="8000" data-img="img/teclado.jpeg">Agregar</button>
+<button data-product-id="p016" class="btn btn-primary add" data-name="Teclado" data-price="8000" data-img="img/teclado.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 21 -->
@@ -1227,7 +1278,7 @@ body.cart-open .carousel-control-next {
 <h6>4 pilas AA</h6>
 <p class="price">$1.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="4 pilas AA" data-price="1500" data-img="img/4pilasAA.jpeg">Agregar</button>
+<button data-product-id="p017" class="btn btn-primary add" data-name="4 pilas AA" data-price="1500" data-img="img/4pilasAA.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 22 -->
@@ -1255,7 +1306,7 @@ body.cart-open .carousel-control-next {
 <h6>Balanza de baño</h6>
 <p class="price">$17.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Balanza de baño" data-price="17500" data-img="img/Balanzadebaño1.jpeg">Agregar</button>
+<button data-product-id="p018" class="btn btn-primary add" data-name="Balanza de baño" data-price="17500" data-img="img/Balanzadebaño1.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 24 -->
@@ -1283,7 +1334,7 @@ body.cart-open .carousel-control-next {
 <h6>Marcadores doble punta 36 unidades</h6>
 <p class="price">$14.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Marcadores doble punta 36 unidades" data-price="14000" data-img="img/Marcadores36.webp">Agregar</button>
+<button data-product-id="p019" class="btn btn-primary add" data-name="Marcadores doble punta 36 unidades" data-price="14000" data-img="img/Marcadores36.webp">Agregar</button>
 </div></div></div>
 
 <!-- 25 -->
@@ -1311,7 +1362,7 @@ body.cart-open .carousel-control-next {
 <h6>Marcadores doble punta 60 unidades</h6>
 <p class="price">$20.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Marcadores doble punta 60 unidades" data-price="20000" data-img="img/Marcadores60.webp">Agregar</button>
+<button data-product-id="p020" class="btn btn-primary add" data-name="Marcadores doble punta 60 unidades" data-price="20000" data-img="img/Marcadores60.webp">Agregar</button>
 </div></div></div>
 
 <!-- 27 -->
@@ -1339,7 +1390,7 @@ body.cart-open .carousel-control-next {
 <h6>Mouse blanco</h6>
 <p class="price">$6.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Mouse blanco" data-price="6000" data-img="img/Mousegtc.jpeg">Agregar</button>
+<button data-product-id="p021" class="btn btn-primary add" data-name="Mouse blanco" data-price="6000" data-img="img/Mousegtc.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 29 -->
@@ -1369,7 +1420,7 @@ body.cart-open .carousel-control-next {
 <h6>USB C A USB C</h6>
 <p class="price">$6.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="USB C A USB C" data-price="6000" data-img="img/usbcausbc.png">Agregar</button>
+<button data-product-id="p022" class="btn btn-primary add" data-name="USB C A USB C" data-price="6000" data-img="img/usbcausbc.png">Agregar</button>
 </div></div></div>
 
 <!-- 31 -->
@@ -1397,7 +1448,7 @@ body.cart-open .carousel-control-next {
 <h6>Cabezal iPhone</h6>
 <p class="price">$8.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cabezal iPhone" data-price="8000" data-img="img/cabezaliphone.jpeg">Agregar</button>
+<button data-product-id="p023" class="btn btn-primary add" data-name="Cabezal iPhone" data-price="8000" data-img="img/cabezaliphone.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 34 -->
@@ -1425,7 +1476,7 @@ body.cart-open .carousel-control-next {
 <h6>Tira LED de 5 metros</h6>
 <p class="price">$15.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Tira LED de 5 metros" data-price="15500" data-img="img/Tiraled5mt.jpeg">Agregar</button>
+<button data-product-id="p024" class="btn btn-primary add" data-name="Tira LED de 5 metros" data-price="15500" data-img="img/Tiraled5mt.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 36 -->
@@ -1453,7 +1504,7 @@ body.cart-open .carousel-control-next {
 <h6>Cable HDMI 1.5 metros</h6>
 <p class="price">$4.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cable HDMI 1.5 metros" data-price="4500" data-img="img/cablehdmi1 5mt.jpeg">Agregar</button>
+<button data-product-id="p025" class="btn btn-primary add" data-name="Cable HDMI 1.5 metros" data-price="4500" data-img="img/cablehdmi1 5mt.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 37 -->
@@ -1481,7 +1532,7 @@ body.cart-open .carousel-control-next {
 <h6>Cable HDMI 3 metros</h6>
 <p class="price">$5.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cable HDMI 3 metros" data-price="5500" data-img="img/cablehdmi3mt.jpeg">Agregar</button>
+<button data-product-id="p026" class="btn btn-primary add" data-name="Cable HDMI 3 metros" data-price="5500" data-img="img/cablehdmi3mt.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 38 -->
@@ -1509,7 +1560,7 @@ body.cart-open .carousel-control-next {
 <h6>Cable HDMI 5 metros</h6>
 <p class="price">$6.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cable HDMI 5 metros" data-price="6500" data-img="img/cablehdmi5mt.jpeg">Agregar</button>
+<button data-product-id="p027" class="btn btn-primary add" data-name="Cable HDMI 5 metros" data-price="6500" data-img="img/cablehdmi5mt.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 39 -->
@@ -1537,7 +1588,7 @@ body.cart-open .carousel-control-next {
 <h6>Joystick PS3</h6>
 <p class="price">$19.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Joystick PS3" data-price="19000" data-img="img/joystickps3.jpeg">Agregar</button>
+<button data-product-id="p028" class="btn btn-primary add" data-name="Joystick PS3" data-price="19000" data-img="img/joystickps3.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 40 -->
@@ -1565,7 +1616,7 @@ body.cart-open .carousel-control-next {
 <h6>2 Microfonos Corbateros</h6>
 <p class="price">$14.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="2 Microfonos Corbateros" data-price="14000" data-img="img/x2microfonoscorbateros.jpeg">Agregar</button>
+<button data-product-id="p029" class="btn btn-primary add" data-name="2 Microfonos Corbateros" data-price="14000" data-img="img/x2microfonoscorbateros.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 42 -->
@@ -1593,7 +1644,7 @@ body.cart-open .carousel-control-next {
 <h6>Cabezal y Cable iphone 14 pro max</h6>
 <p class="price">$12.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cabezal y Cable iphone 14 pro max" data-price="12500" data-img="img/cabezalycable14.png">Agregar</button>
+<button data-product-id="p030" class="btn btn-primary add" data-name="Cabezal y Cable iphone 14 pro max" data-price="12500" data-img="img/cabezalycable14.png">Agregar</button>
 </div></div></div>
 
 <!-- 43 -->
@@ -1621,7 +1672,7 @@ body.cart-open .carousel-control-next {
 <h6>80 marcadores doble punta</h6>
 <p class="price">$25.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="80 marcadores doble punta" data-price="25000" data-img="img/marcadores80.webp">Agregar</button>
+<button data-product-id="p031" class="btn btn-primary add" data-name="80 marcadores doble punta" data-price="25000" data-img="img/marcadores80.webp">Agregar</button>
 </div></div></div>
 
 <!-- 43 -->
@@ -1671,7 +1722,7 @@ body.cart-open .carousel-control-next {
 </div>
 <small class="color-selected-label text-muted">Color seleccionado: Verde</small>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-base-name="Termo + 3 tazas" data-name="Termo + 3 tazas (Verde)" data-price="19000" data-img="img/termo+3tazasverde.jpeg">Agregar</button>
+<button data-product-id="p032" class="btn btn-primary add" data-base-name="Termo + 3 tazas" data-name="Termo + 3 tazas (Verde)" data-price="19000" data-img="img/termo+3tazasverde.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 45 -->
@@ -1687,7 +1738,7 @@ body.cart-open .carousel-control-next {
 <h6>Copitos</h6>
 <p class="price">$6.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Copitos" data-price="6000" data-img="img/copitos.jpeg">Agregar</button>
+<button data-product-id="p033" class="btn btn-primary add" data-name="Copitos" data-price="6000" data-img="img/copitos.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 46 -->
@@ -1703,7 +1754,7 @@ body.cart-open .carousel-control-next {
 <h6>Cortina RGB</h6>
 <p class="price">$15.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cortina RGB" data-price="15500" data-img="img/cortinargb.jpeg">Agregar</button>
+<button data-product-id="p034" class="btn btn-primary add" data-name="Cortina RGB" data-price="15500" data-img="img/cortinargb.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 47 -->
@@ -1719,7 +1770,7 @@ body.cart-open .carousel-control-next {
 <h6>Foquitos</h6>
 <p class="price">$6.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Foquitos" data-price="6000" data-img="img/foquitos.jpeg">Agregar</button>
+<button data-product-id="p035" class="btn btn-primary add" data-name="Foquitos" data-price="6000" data-img="img/foquitos.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 48 -->
@@ -1735,7 +1786,7 @@ body.cart-open .carousel-control-next {
 <h6>Guirnaldas cálidas</h6>
 <p class="price">$6.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Guirnaldas cálidas" data-price="6500" data-img="img/guirnaldascalidas.jpeg">Agregar</button>
+<button data-product-id="p036" class="btn btn-primary add" data-name="Guirnaldas cálidas" data-price="6500" data-img="img/guirnaldascalidas.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 49 -->
@@ -1751,7 +1802,7 @@ body.cart-open .carousel-control-next {
 <h6>Guirnaldas con panel cálidas</h6>
 <p class="price">$11.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Guirnaldas con panel cálidas" data-price="11000" data-img="img/guirnaldasconpanelcalidas.jpeg">Agregar</button>
+<button data-product-id="p037" class="btn btn-primary add" data-name="Guirnaldas con panel cálidas" data-price="11000" data-img="img/guirnaldasconpanelcalidas.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 50 -->
@@ -1767,7 +1818,7 @@ body.cart-open .carousel-control-next {
 <h6>Guirnaldas con panel RGB</h6>
 <p class="price">$11.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Guirnaldas con panel RGB" data-price="11000" data-img="img/guirnaldasconpanelrb.jpeg">Agregar</button>
+<button data-product-id="p038" class="btn btn-primary add" data-name="Guirnaldas con panel RGB" data-price="11000" data-img="img/guirnaldasconpanelrb.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 51 -->
@@ -1783,7 +1834,7 @@ body.cart-open .carousel-control-next {
 <h6>Guirnaldas RGB</h6>
 <p class="price">$6.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Guirnaldas RGB" data-price="6500" data-img="img/guirnaldasrgb.jpeg">Agregar</button>
+<button data-product-id="p039" class="btn btn-primary add" data-name="Guirnaldas RGB" data-price="6500" data-img="img/guirnaldasrgb.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 52 -->
@@ -1799,7 +1850,7 @@ body.cart-open .carousel-control-next {
 <h6>Mouse inalámbrico azul</h6>
 <p class="price">$8.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Mouse inalámbrico azul" data-price="8000" data-img="img/Mouseinalambricoazul.jpeg">Agregar</button>
+<button data-product-id="p040" class="btn btn-primary add" data-name="Mouse inalámbrico azul" data-price="8000" data-img="img/Mouseinalambricoazul.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 53 -->
@@ -1815,7 +1866,7 @@ body.cart-open .carousel-control-next {
 <h6>Cargador para Samsung</h6>
 <p class="price">$12.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cargador para Samsung" data-price="12000" data-img="img/Cargadoressamsunggg.jpeg">Agregar</button>
+<button data-product-id="p041" class="btn btn-primary add" data-name="Cargador para Samsung" data-price="12000" data-img="img/Cargadoressamsunggg.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 54 -->
@@ -1831,7 +1882,7 @@ body.cart-open .carousel-control-next {
 <h6>Calculadora científica</h6>
 <p class="price">$7.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Calculadora científica" data-price="7500" data-img="img/Calculadoras cientificas.jpeg">Agregar</button>
+<button data-product-id="p042" class="btn btn-primary add" data-name="Calculadora científica" data-price="7500" data-img="img/Calculadoras cientificas.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 55 -->
@@ -1847,7 +1898,7 @@ body.cart-open .carousel-control-next {
 <h6>Balanza de cocina</h6>
 <p class="price">$11.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Balanza de cocina" data-price="11500" data-img="Balanzadecocina.jpeg">Agregar</button>
+<button data-product-id="p043" class="btn btn-primary add" data-name="Balanza de cocina" data-price="11500" data-img="Balanzadecocina.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 56 -->
@@ -1863,7 +1914,7 @@ body.cart-open .carousel-control-next {
 <h6>Cabezales para Samsung</h6>
 <p class="price">$7.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cabezales para Samsung" data-price="7000" data-img="cabezalessamsung.jpeg">Agregar</button>
+<button data-product-id="p044" class="btn btn-primary add" data-name="Cabezales para Samsung" data-price="7000" data-img="cabezalessamsung.jpeg">Agregar</button>
 </div></div></div>
 
 <!-- 57 -->
@@ -1879,7 +1930,7 @@ body.cart-open .carousel-control-next {
 <h6>Cargadores micro USB</h6>
 <p class="price">$10.000</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button class="btn btn-primary add" data-name="Cargadores micro USB" data-price="10000" data-img="cargadoresmicrousb.jpeg">Agregar</button>
+<button data-product-id="p045" class="btn btn-primary add" data-name="Cargadores micro USB" data-price="10000" data-img="cargadoresmicrousb.jpeg">Agregar</button>
 </div></div></div>
 
 
@@ -1939,6 +1990,8 @@ let cart=[];
 let discountPercent = 0;
 let loginDiscountPercent = 0;
 let manualDiscountPercent = 0;
+let memberCoupon = null;
+let memberCouponPercent = 0;
 const CART_STORAGE_KEY = "eltec-cart";
 const DISCOUNT_CODE = "ELTEC5";
 const DISCOUNT_PERCENT = 5;
@@ -1946,11 +1999,34 @@ const discountMessage = document.getElementById("discountMessage");
 const discountCodeInput = document.getElementById("discountCode");
 const applyDiscountBtn = document.getElementById("applyDiscountBtn");
 
+window.setMemberCoupon = (coupon) => {
+  if (coupon && coupon.percent <= Math.max(loginDiscountPercent, manualDiscountPercent)) return false;
+  const hadCoupon = !!memberCoupon;
+  memberCoupon = coupon;
+  memberCouponPercent = coupon ? coupon.percent : 0;
+  discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent, memberCouponPercent);
+  if (coupon) {
+    discountMessage.textContent = 'Cupón aplicado: ' + coupon.code + ' (' + coupon.percent + '%)';
+    discountMessage.hidden = false;
+    discountMessage.style.display = 'block';
+  } else if (hadCoupon) {
+    discountMessage.textContent = '';
+    discountMessage.hidden = true;
+    discountMessage.style.display = 'none';
+  }
+  update();
+  return true;
+};
+
 window.setLoginDiscount = (percent) => {
   loginDiscountPercent = percent;
-  discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent);
+  discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent, memberCouponPercent);
 
-  if(loginDiscountPercent > 0){
+  if (memberCoupon) {
+    discountMessage.textContent = "Cupón aplicado: " + memberCoupon.code + " (" + memberCoupon.percent + "%)";
+    discountMessage.hidden = false;
+    discountMessage.style.display = "block";
+  } else if(loginDiscountPercent > 0){
     discountMessage.textContent = `Descuento por inicio de sesión aplicado: ${loginDiscountPercent}%`;
     discountMessage.classList.remove("text-danger");
     discountMessage.classList.add("text-success");
@@ -1973,6 +2049,8 @@ function loadCart(){
         cart = parsed.map(item => ({
           name: String(item.name || ""),
           price: Number(item.price || 0),
+          basePrice: Number(item.basePrice || item.price || 0),
+          productId: String(item.productId || ""),
           qty: Number(item.qty || 0),
           img: String(item.img || "")
         })).filter(item => item.name && item.price > 0 && item.qty > 0);
@@ -2109,7 +2187,7 @@ navidadToggle.addEventListener("click", () => {
 
 discountCodeInput.addEventListener("input", () => {
   manualDiscountPercent = 0;
-  discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent);
+  discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent, memberCouponPercent);
   if(loginDiscountPercent === 0){
     discountMessage.hidden = true;
     discountMessage.textContent = "";
@@ -2122,13 +2200,13 @@ applyDiscountBtn.onclick = () => {
 
   if(code === DISCOUNT_CODE){
     manualDiscountPercent = DISCOUNT_PERCENT;
-    discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent);
+    discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent, memberCouponPercent);
     msgEl.textContent = `Descuento aplicado: ${discountPercent}%`;
     msgEl.classList.remove("text-danger");
     msgEl.classList.add("text-success");
   } else {
     manualDiscountPercent = 0;
-    discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent);
+    discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent, memberCouponPercent);
     if(loginDiscountPercent > 0){
       msgEl.textContent = `Descuento por inicio de sesión aplicado: ${loginDiscountPercent}%`;
       msgEl.classList.remove("text-danger");
@@ -2151,11 +2229,12 @@ let card=btn.closest(".card");
 let qty=parseInt(card.querySelector(".qty-input").value);
 let name=btn.dataset.name;
 let price=parseInt(btn.dataset.price);
+let productId=btn.dataset.productId || "";
 let img=btn.dataset.img;
 
 let ex=cart.find(x=>x.name===name);
-if(ex) ex.qty+=qty;
-else cart.push({name,price,qty,img});
+if(ex) { ex.qty+=qty; if(!ex.productId) { ex.productId=productId; ex.basePrice=price; } }
+else cart.push({name,price,basePrice:price,productId,qty,img});
 
 update();
 };
@@ -2190,6 +2269,10 @@ function setupColorSelectors(){
 setupColorSelectors();
 
 function update(){
+cart.forEach(item => {
+  if (!item.basePrice) item.basePrice = item.price;
+  item.price = window.getMemberPrice ? window.getMemberPrice(item.productId, item.basePrice) : item.basePrice;
+});
 saveCart();
 let list=document.getElementById("list");
 let total=0,count=0;
@@ -2217,7 +2300,7 @@ $${formatPrice(sub)}
 
 let discountedTotal = total;
 if(discountPercent > 0){
-  discountedTotal = Math.round(total * (100 - discountPercent) / 100);
+  discountedTotal = Math.round(total - cart.reduce((sum, item) => sum + (item.price === item.basePrice ? item.price * item.qty : 0), 0) * discountPercent / 100);
 }
 
 document.getElementById("total").textContent=formatPrice(discountedTotal);
@@ -2251,18 +2334,19 @@ if(!cart.length){
 let total = cart.reduce((a,b)=>a+b.price*b.qty,0);
 let finalTotal = total;
 if(discountPercent > 0){
-  finalTotal = Math.round(total * (100 - discountPercent) / 100);
+  finalTotal = Math.round(total - cart.reduce((sum, item) => sum + (item.price === item.basePrice ? item.price * item.qty : 0), 0) * discountPercent / 100);
 }
 
 if(window.eltecFirebase){
   const user = window.eltecFirebase.auth.currentUser;
   if(user){
+    const couponToUse = cart.some(item => item.price === item.basePrice) && memberCoupon && memberCoupon.percent > Math.max(loginDiscountPercent, manualDiscountPercent) ? memberCoupon : null;
     try{
       await window.eltecFirebase.saveProfile({
         name:nombre,
         lastname:apellido
       });
-      const usesLoginDiscount = loginDiscountPercent === 10 && discountPercent === 10;
+      const usesLoginDiscount = loginDiscountPercent === 10 && discountPercent === 10 && cart.some(item => item.price === item.basePrice);
       await window.eltecFirebase.saveOrder({
         customerName:nombre,
         customerLastname:apellido,
@@ -2270,10 +2354,15 @@ if(window.eltecFirebase){
         subtotal:total,
         total:finalTotal,
         status:"pendiente"
-      }, usesLoginDiscount);
+      }, usesLoginDiscount, couponToUse);
+      if (couponToUse) window.setMemberCoupon(null);
       if(usesLoginDiscount && window.setLoginDiscount) window.setLoginDiscount(0);
     }catch(error){
       console.error(error);
+      if (couponToUse) {
+        alert("No se pudo confirmar el cupón. Revisá tu cuenta antes de enviar el pedido.");
+        return;
+      }
       alert("No se pudo guardar el pedido en Firestore. Se abrirá WhatsApp de todos modos.");
     }
   }
@@ -2291,6 +2380,11 @@ msg += `Total: $${formatPrice(finalTotal)}`;
 window.open(`https://wa.me/5492284308877?text=${msg}`);
 }
 
+window.showAllMemberProducts = () => {
+  currentCategory = "Todos";
+  updateCategoryButtons();
+  filterProducts();
+};
 function openMobileSections(){
   const toggle = document.getElementById("sectionsToggle");
   const bar = document.getElementById("categoryBar");
@@ -2382,7 +2476,7 @@ function buscar(){
     }, { merge:true });
   }
 
-  async function saveOrder(order, usesLoginDiscount = false){
+  async function saveOrder(order, usesLoginDiscount = false, coupon = null){
     const user = auth.currentUser;
     if(!user) throw new Error("Debe iniciar sesión.");
     const userRef = doc(db, "users", user.uid);
@@ -2391,11 +2485,22 @@ function buscar(){
     await runTransaction(db, async (transaction) => {
       const userSnapshot = await transaction.get(userRef);
       const userData = userSnapshot.exists() ? userSnapshot.data() : {};
+      let couponRef = null;
+      if (coupon) {
+        couponRef = doc(db, "memberCoupons", user.uid, "codes", coupon.id);
+        const snap = await transaction.get(couponRef);
+        const data = snap.data();
+        if (!snap.exists() || data.active !== true || data.usedAt || data.percent !== coupon.percent ||
+            (data.expiresAt && data.expiresAt.toMillis() <= Date.now())) {
+          throw new Error("El cupón ya no está disponible.");
+        }
+      }
 
       if(usesLoginDiscount && userData.loginDiscountUsed){
         throw new Error("El descuento de inicio de sesión ya fue utilizado.");
       }
 
+      if (couponRef) transaction.update(couponRef, { usedAt:serverTimestamp() });
       transaction.set(orderRef, {
         ...order,
         uid:user.uid,
@@ -2409,6 +2514,7 @@ function buscar(){
   }
 
   window.eltecFirebase = { auth, db, saveProfile, saveOrder };
+  window.dispatchEvent(new Event("eltec-ready"));
 
   const signInBtn = document.getElementById("googleSignInBtn");
   const signOutBtn = document.getElementById("googleSignOutBtn");
@@ -2475,5 +2581,6 @@ function buscar(){
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
+<script type="module" src="./members.js"></script>
 </body>
 </html>
