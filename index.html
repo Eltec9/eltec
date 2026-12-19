@@ -14,6 +14,38 @@
   text-align:center;
 }
 
+.auth-bar{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  padding:10px 16px;
+  background:#f8f9fa;
+  border-bottom:1px solid #dee2e6;
+}
+.auth-user{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.auth-avatar{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.auth-name{
+  max-width:220px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.auth-status{
+  font-size:12px;
+  color:#dc3545;
+}
+
 .logo-hero{
   display:block;
   width:100%;
@@ -195,6 +227,18 @@ body.cart-open .carousel-control-next {
 <section class="hero">
   <img src="img/Eltec.png" class="logo-hero">
 </section>
+
+<div class="auth-bar">
+  <div id="authSignedOut">
+    <button type="button" class="btn btn-outline-primary" id="googleSignInBtn">Iniciar sesión con Google</button>
+  </div>
+  <div id="authSignedIn" class="d-none auth-user">
+    <img id="authAvatar" class="auth-avatar" alt="">
+    <span id="authName" class="auth-name"></span>
+    <button type="button" class="btn btn-outline-secondary btn-sm" id="googleSignOutBtn">Cerrar sesión</button>
+  </div>
+  <span id="authStatus" class="auth-status"></span>
+</div>
 
 <!-- CÓDIGO DE DESCUENTO -->
 <div class="container my-4">
@@ -1465,12 +1509,32 @@ function formatPrice(n){return n.toLocaleString("es-AR");}
 
 let cart=[];
 let discountPercent = 0;
+let loginDiscountPercent = 0;
+let manualDiscountPercent = 0;
 const CART_STORAGE_KEY = "eltec-cart";
 const DISCOUNT_CODE = "ELTEC5";
 const DISCOUNT_PERCENT = 5;
 const discountMessage = document.getElementById("discountMessage");
 const discountCodeInput = document.getElementById("discountCode");
 const applyDiscountBtn = document.getElementById("applyDiscountBtn");
+
+window.setLoginDiscount = (percent) => {
+  loginDiscountPercent = percent;
+  discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent);
+
+  if(loginDiscountPercent > 0){
+    discountMessage.textContent = `Descuento por inicio de sesión aplicado: ${loginDiscountPercent}%`;
+    discountMessage.classList.remove("text-danger");
+    discountMessage.classList.add("text-success");
+    discountMessage.hidden = false;
+    discountMessage.style.display = "block";
+  }else{
+    discountMessage.hidden = true;
+    discountMessage.textContent = "";
+  }
+
+  if(typeof update === "function") update();
+};
 
 function loadCart(){
   try {
@@ -1612,9 +1676,12 @@ navidadToggle.addEventListener("click", () => {
 });
 
 discountCodeInput.addEventListener("input", () => {
-  discountPercent = 0;
-  discountMessage.hidden = true;
-  discountMessage.textContent = "";
+  manualDiscountPercent = 0;
+  discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent);
+  if(loginDiscountPercent === 0){
+    discountMessage.hidden = true;
+    discountMessage.textContent = "";
+  }
 });
 
 applyDiscountBtn.onclick = () => {
@@ -1622,15 +1689,23 @@ applyDiscountBtn.onclick = () => {
   const msgEl = discountMessage;
 
   if(code === DISCOUNT_CODE){
-    discountPercent = DISCOUNT_PERCENT;
-    msgEl.textContent = `Descuento aplicado: ${DISCOUNT_PERCENT}%`;
+    manualDiscountPercent = DISCOUNT_PERCENT;
+    discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent);
+    msgEl.textContent = `Descuento aplicado: ${discountPercent}%`;
     msgEl.classList.remove("text-danger");
     msgEl.classList.add("text-success");
   } else {
-    discountPercent = 0;
-    msgEl.textContent = "Código inválido";
-    msgEl.classList.remove("text-success");
-    msgEl.classList.add("text-danger");
+    manualDiscountPercent = 0;
+    discountPercent = Math.max(loginDiscountPercent, manualDiscountPercent);
+    if(loginDiscountPercent > 0){
+      msgEl.textContent = `Descuento por inicio de sesión aplicado: ${loginDiscountPercent}%`;
+      msgEl.classList.remove("text-danger");
+      msgEl.classList.add("text-success");
+    }else{
+      msgEl.textContent = "Código inválido";
+      msgEl.classList.remove("text-success");
+      msgEl.classList.add("text-danger");
+    }
   }
 
   msgEl.hidden = false;
@@ -1731,16 +1806,14 @@ cart.splice(i,1);
 update();
 }
 
-function send(){
+async function send(){
 let nombre = document.getElementById("name").value;
 let apellido = document.getElementById("lastname").value;
 
-let msg = `🛒 Pedido Eltec%0A`;
-msg += `Cliente: ${nombre} ${apellido}%0A`;
-
-cart.forEach(i=>{
-msg += `- ${i.name} x${i.qty} ($${formatPrice(i.price*i.qty)})%0A`;
-});
+if(!cart.length){
+  alert("El carrito está vacío.");
+  return;
+}
 
 let total = cart.reduce((a,b)=>a+b.price*b.qty,0);
 let finalTotal = total;
@@ -1748,6 +1821,35 @@ if(discountPercent > 0){
   finalTotal = Math.round(total * (100 - discountPercent) / 100);
 }
 
+if(window.eltecFirebase){
+  const user = window.eltecFirebase.auth.currentUser;
+  if(user){
+    try{
+      await window.eltecFirebase.saveProfile({
+        name:nombre,
+        lastname:apellido
+      });
+      await window.eltecFirebase.saveOrder({
+        customerName:nombre,
+        customerLastname:apellido,
+        items:cart.map(item=>({...item})),
+        subtotal:total,
+        total:finalTotal,
+        status:"pendiente"
+      });
+    }catch(error){
+      console.error(error);
+      alert("No se pudo guardar el pedido en Firestore. Se abrirá WhatsApp de todos modos.");
+    }
+  }
+}
+
+let msg = `🛒 Pedido Eltec%0A`;
+msg += `Cliente: ${nombre} ${apellido}%0A`;
+
+cart.forEach(i=>{
+msg += `- ${i.name} x${i.qty} ($${formatPrice(i.price*i.qty)})%0A`;
+});
 
 msg += `Total: $${formatPrice(finalTotal)}`;
 
@@ -1759,7 +1861,6 @@ panel.classList.toggle("open");
 overlay.classList.toggle("show");
 document.body.classList.toggle("cart-open");
 }
-
 function closeCart(){
 panel.classList.remove("open");
 overlay.classList.remove("show");
@@ -1787,6 +1888,122 @@ function closeImageModal(){
 function buscar(){
   filterProducts();
 }
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth,
+    GoogleAuthProvider,
+    signInWithPopup,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    setDoc,
+    addDoc,
+    collection,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAqLnGKNftkZx8utsScSusIStF18hpMGZ4",
+    authDomain: "eltec-d17bd.firebaseapp.com",
+    projectId: "eltec-d17bd",
+    storageBucket: "eltec-d17bd.firebasestorage.app",
+    messagingSenderId: "850897658588",
+    appId: "1:850897658588:web:1edf92e2565dbc99e9ca19",
+    measurementId: "G-P9TMGQLRH7"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: "select_account" });
+
+  async function saveProfile(profile){
+    const user = auth.currentUser;
+    if(!user) throw new Error("Debe iniciar sesión.");
+    await setDoc(doc(db, "users", user.uid), {
+      displayName:user.displayName || "",
+      email:user.email || "",
+      photoURL:user.photoURL || "",
+      name:profile.name || "",
+      lastname:profile.lastname || "",
+      updatedAt:serverTimestamp()
+    }, { merge:true });
+  }
+
+  async function saveOrder(order){
+    const user = auth.currentUser;
+    if(!user) throw new Error("Debe iniciar sesión.");
+    await addDoc(collection(db, "users", user.uid, "orders"), {
+      ...order,
+      uid:user.uid,
+      createdAt:serverTimestamp()
+    });
+  }
+
+  window.eltecFirebase = { auth, db, saveProfile, saveOrder };
+
+  const signInBtn = document.getElementById("googleSignInBtn");
+  const signOutBtn = document.getElementById("googleSignOutBtn");
+  const signedOut = document.getElementById("authSignedOut");
+  const signedIn = document.getElementById("authSignedIn");
+  const authName = document.getElementById("authName");
+  const authAvatar = document.getElementById("authAvatar");
+  const authStatus = document.getElementById("authStatus");
+
+  signInBtn.addEventListener("click", async () => {
+    authStatus.textContent = "";
+    signInBtn.disabled = true;
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      if (error.code === "auth/popup-blocked") {
+        authStatus.textContent = "Permite las ventanas emergentes e intenta nuevamente.";
+      } else if (error.code === "auth/popup-closed-by-user") {
+        authStatus.textContent = "";
+      } else if (error.code === "auth/unauthorized-domain") {
+        authStatus.textContent = "Este dominio no está autorizado en Firebase Authentication.";
+      } else {
+        authStatus.textContent = "No se pudo iniciar sesión. Intenta nuevamente.";
+        console.error(error);
+      }
+    } finally {
+      signInBtn.disabled = false;
+    }
+  });
+
+  signOutBtn.addEventListener("click", async () => {
+    authStatus.textContent = "";
+    try {
+      await signOut(auth);
+    } catch (error) {
+      authStatus.textContent = "No se pudo cerrar la sesión.";
+      console.error(error);
+    }
+  });
+
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      signedOut.classList.add("d-none");
+      signedIn.classList.remove("d-none");
+      authName.textContent = user.displayName || user.email || "Usuario";
+      authAvatar.src = user.photoURL || "";
+      authAvatar.style.display = user.photoURL ? "block" : "none";
+      if(window.setLoginDiscount) window.setLoginDiscount(10);
+    } else {
+      signedOut.classList.remove("d-none");
+      signedIn.classList.add("d-none");
+      authName.textContent = "";
+      authAvatar.src = "";
+      if(window.setLoginDiscount) window.setLoginDiscount(0);
+    }
+  });
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
