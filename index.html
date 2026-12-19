@@ -626,8 +626,8 @@ body.cart-open .carousel-control-next {
 /* Tarjetas compactas del catálogo */
 .catalog-grid .product-card{border-radius:14px;}
 .catalog-grid .card-img-top,.catalog-grid .carousel-item img{
-  height:150px;
-  padding:8px;
+  height:185px;
+  padding:4px;
 }
 .catalog-grid .card-body{
   display:grid;
@@ -677,7 +677,7 @@ body.cart-open .carousel-control-next {
 }
 .catalog-grid .member-price-badge{margin:0;padding:3px 7px;}
 @media(max-width:767px){
-  .catalog-grid .card-img-top,.catalog-grid .carousel-item img{height:110px;padding:6px;}
+  .catalog-grid .card-img-top,.catalog-grid .carousel-item img{height:clamp(135px, 34vw, 165px);padding:4px;}
   .catalog-grid .card-body{padding:8px;gap:4px 5px;grid-template-columns:48px minmax(0,1fr);}
   .catalog-grid .card-body h6{font-size:.9rem;}
   .catalog-grid .price{font-size:1rem;}
