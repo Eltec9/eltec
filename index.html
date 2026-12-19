@@ -1829,6 +1829,7 @@ if(window.eltecFirebase){
         name:nombre,
         lastname:apellido
       });
+      const usesLoginDiscount = loginDiscountPercent === 10 && discountPercent === 10;
       await window.eltecFirebase.saveOrder({
         customerName:nombre,
         customerLastname:apellido,
@@ -1836,7 +1837,8 @@ if(window.eltecFirebase){
         subtotal:total,
         total:finalTotal,
         status:"pendiente"
-      });
+      }, usesLoginDiscount);
+      if(usesLoginDiscount && window.setLoginDiscount) window.setLoginDiscount(0);
     }catch(error){
       console.error(error);
       alert("No se pudo guardar el pedido en Firestore. Se abrirá WhatsApp de todos modos.");
@@ -1903,7 +1905,8 @@ function buscar(){
     getFirestore,
     doc,
     setDoc,
-    addDoc,
+    getDoc,
+    runTransaction,
     collection,
     serverTimestamp
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -1937,13 +1940,29 @@ function buscar(){
     }, { merge:true });
   }
 
-  async function saveOrder(order){
+  async function saveOrder(order, usesLoginDiscount = false){
     const user = auth.currentUser;
     if(!user) throw new Error("Debe iniciar sesión.");
-    await addDoc(collection(db, "users", user.uid, "orders"), {
-      ...order,
-      uid:user.uid,
-      createdAt:serverTimestamp()
+    const userRef = doc(db, "users", user.uid);
+    const orderRef = doc(collection(db, "users", user.uid, "orders"));
+
+    await runTransaction(db, async (transaction) => {
+      const userSnapshot = await transaction.get(userRef);
+      const userData = userSnapshot.exists() ? userSnapshot.data() : {};
+
+      if(usesLoginDiscount && userData.loginDiscountUsed){
+        throw new Error("El descuento de inicio de sesión ya fue utilizado.");
+      }
+
+      transaction.set(orderRef, {
+        ...order,
+        uid:user.uid,
+        loginDiscountUsed:usesLoginDiscount,
+        createdAt:serverTimestamp()
+      });
+      if(usesLoginDiscount){
+        transaction.set(userRef, { loginDiscountUsed:true }, { merge:true });
+      }
     });
   }
 
@@ -1995,7 +2014,13 @@ function buscar(){
       authName.textContent = user.displayName || user.email || "Usuario";
       authAvatar.src = user.photoURL || "";
       authAvatar.style.display = user.photoURL ? "block" : "none";
-      if(window.setLoginDiscount) window.setLoginDiscount(10);
+      getDoc(doc(db, "users", user.uid)).then((snapshot)=>{
+        const used = snapshot.exists() && snapshot.data().loginDiscountUsed === true;
+        if(window.setLoginDiscount) window.setLoginDiscount(used ? 0 : 10);
+      }).catch((error)=>{
+        console.error(error);
+        if(window.setLoginDiscount) window.setLoginDiscount(0);
+      });
     } else {
       signedOut.classList.remove("d-none");
       signedIn.classList.add("d-none");
