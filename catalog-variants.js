@@ -19,8 +19,9 @@
     },
     {
       label:'Conexión',
-      variants:[{id:'p012', label:'USB a Lightning'}, {id:'p022', label:'USB-C a USB-C'}],
+      variants:[{id:'p012', label:'USB a Lightning'}, {id:'p046', label:'USB-C a Lightning'}, {id:'p022', label:'USB-C a USB-C'}],
       match:q => {
+        if (/\busb[\s-]*c\b/.test(q) && q.includes('lightning')) return 'USB-C a Lightning';
         if (q.includes('lightning')) return 'USB a Lightning';
         if (/\busb[\s-]*c\b/.test(q)) return 'USB-C a USB-C';
         return null;
