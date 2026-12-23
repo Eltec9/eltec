@@ -60,6 +60,7 @@ if (linkedId && products.has(linkedId)) {
   if (typeof window.showAllMemberProducts === 'function') window.showAllMemberProducts();
   const search = document.getElementById('search');
   if (search) search.value = '';
+  window.eltecShowPilaVariant?.(linkedId);
   const { card } = products.get(linkedId);
   requestAnimationFrame(() => card.scrollIntoView({ block:'center' }));
 }
