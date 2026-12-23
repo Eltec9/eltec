@@ -1,6 +1,15 @@
 (() => {
   const configs = [
     {
+      label:'Consola',
+      variants:[{id:'p048', label:'PS3'}, {id:'p047', label:'PS4'}],
+      match:q => {
+        if (!q.includes('joystick')) return null;
+        const m = q.match(/\bps[\s-]*([34])\b/);
+        return m ? 'PS' + m[1] : null;
+      }
+    },
+    {
       label:'Longitud',
       variants:[{id:'p025', label:'1,5 m'}, {id:'p026', label:'3 m'}, {id:'p027', label:'5 m'}],
       match:q => {
