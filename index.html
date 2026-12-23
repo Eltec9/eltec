@@ -885,6 +885,17 @@ html[data-theme="dark"] .search-suggestions li{color:#e2eaf7}
 html[data-theme="dark"] .search-suggestions small{color:#afc0d8}
 html[data-theme="dark"] .search-suggestions li:hover,html[data-theme="dark"] .search-suggestions li[aria-selected="true"]{background:#304562}
 #cartSyncRetry[hidden]{display:none!important}
+.catalog-grid .stock-badge{
+  position:absolute;top:8px;left:8px;z-index:4;
+  background:#b91c1c;color:#fff;border-radius:8px;padding:4px 9px;
+  font-size:.78rem;font-weight:750;line-height:1.3;
+}
+.catalog-grid .add[data-out-of-stock="true"]:disabled{
+  background:#fce8e8;color:#a31818;border:1px solid #efb5b5;opacity:1;cursor:not-allowed;
+}
+html[data-theme="dark"] .catalog-grid .add[data-out-of-stock="true"]:disabled{
+  background:#472629;color:#ffb4b4;border-color:#784045;
+}
 </style>
 <link rel="stylesheet" href="./polish.css">
 </head>
@@ -1169,7 +1180,8 @@ html[data-theme="dark"] .search-suggestions li:hover,html[data-theme="dark"] .se
 </div>
 <small class="color-selected-label text-muted">Color seleccionado: Negro</small>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button data-product-id="p003" class="btn btn-primary add" data-base-name="Auriculares P9" data-name="Auriculares P9 (Negro)" data-price="10000" data-img="img/P9.jpeg">Agregar</button>
+<span class="stock-badge">Sin stock</span>
+<button data-product-id="p003" class="btn btn-primary add" data-out-of-stock="true" disabled data-base-name="Auriculares P9" data-name="Auriculares P9 (Negro)" data-price="10000" data-img="img/P9.jpeg">No disponible</button>
 </div></div></div>
 
 <!-- 8 -->
@@ -1242,7 +1254,8 @@ html[data-theme="dark"] .search-suggestions li:hover,html[data-theme="dark"] .se
 <h6>Cargador Samsung</h6>
 <p class="price">$10.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button data-product-id="p005" class="btn btn-primary add" data-name="Cargador Samsung" data-price="10500" data-img="img/CargadorSamsung1.jpeg">Agregar</button>
+<span class="stock-badge">Sin stock</span>
+<button data-product-id="p005" class="btn btn-primary add" data-out-of-stock="true" disabled data-name="Cargador Samsung" data-price="10500" data-img="img/CargadorSamsung1.jpeg">No disponible</button>
 </div></div></div>
 
 <!-- 24 -->
@@ -1955,7 +1968,8 @@ html[data-theme="dark"] .search-suggestions li:hover,html[data-theme="dark"] .se
 <h6>Cabezal y Cable iphone 14 pro max</h6>
 <p class="price">$12.500</p>
 <input type="number" value="1" class="form-control qty-input mb-2">
-<button data-product-id="p030" class="btn btn-primary add" data-name="Cabezal y Cable iphone 14 pro max" data-price="12500" data-img="img/cabezalycable14.png">Agregar</button>
+<span class="stock-badge">Sin stock</span>
+<button data-product-id="p030" class="btn btn-primary add" data-out-of-stock="true" disabled data-name="Cabezal y Cable iphone 14 pro max" data-price="12500" data-img="img/cabezalycable14.png">No disponible</button>
 </div></div></div>
 
 <!-- 43 -->
@@ -2306,6 +2320,13 @@ let memberBasePercent = 0;
 let memberCoupon = null;
 let memberCouponPercent = 0;
 const CART_STORAGE_KEY = "eltec-cart";
+const unavailableProducts = Array.from(document.querySelectorAll('.add[data-out-of-stock="true"]')).map(btn => ({
+  id:btn.dataset.productId, name:btn.dataset.baseName || btn.dataset.name
+}));
+function isOutOfStock(item) {
+  return unavailableProducts.some(p => item.productId === p.id ||
+    (p.name && (item.name === p.name || item.name?.startsWith(p.name + " ("))));
+}
 const discountMessage = document.getElementById("discountMessage");
 
 
@@ -2527,6 +2548,7 @@ navidadToggle.addEventListener("click", () => {
 
 document.querySelectorAll(".add").forEach(btn=>{
 btn.onclick=()=>{
+if (btn.dataset.outOfStock === "true") return;
 let card=btn.closest(".card");
 let qty=parseInt(card.querySelector(".qty-input").value);
 let name=btn.dataset.name;
@@ -2589,12 +2611,12 @@ list.innerHTML+=`
 <img src="${i.img}" style="width:50px;height:50px;object-fit:cover;margin-right:10px;">
 <div style="flex:1;">
 <strong>${i.name}</strong><br>
-Cant: ${i.qty}<br>
+Cant: ${i.qty}${isOutOfStock(i) ? ' · Sin stock' : ''}<br>
 $${formatPrice(sub)}
 </div>
 <div>
 <button onclick="qty(${x},-1)">-</button>
-<button onclick="qty(${x},1)">+</button>
+<button onclick="qty(${x},1)" ${isOutOfStock(i) ? "disabled" : ""}>+</button>
 <button onclick="removeItem(${x})">❌</button>
 </div>
 </li>`;
@@ -2614,6 +2636,7 @@ loadCart();
 update();
 
 function qty(i,v){
+if (!cart[i] || (v > 0 && isOutOfStock(cart[i]))) return;
 cart[i].qty+=v;
 if(cart[i].qty<=0)cart.splice(i,1);
 update();
@@ -2625,6 +2648,10 @@ update();
 }
 
 async function send(){
+if (cart.some(isOutOfStock)) {
+  alert("Hay productos sin stock en tu carrito. Retiralos antes de enviar el pedido.");
+  return;
+}
 let nombre = document.getElementById("name").value;
 let apellido = document.getElementById("lastname").value;
 
