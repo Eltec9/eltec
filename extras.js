@@ -62,6 +62,7 @@ if (linkedId && products.has(linkedId)) {
   if (search) search.value = '';
   window.eltecShowPilaVariant?.(linkedId);
   window.eltecShowMarkerVariant?.(linkedId);
+  window.eltecShowCatalogVariant?.(linkedId);
   const { card } = products.get(linkedId);
   requestAnimationFrame(() => card.scrollIntoView({ block:'center' }));
 }
