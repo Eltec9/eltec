@@ -1110,40 +1110,6 @@ html[data-theme="dark"] .pila-choice:not([aria-pressed="true"]){background:#1925
 
 <!-- 2 -->
 <div class="col-md-3"><div class="card product-card">
-<div id="auricularesA6S" class="carousel slide">
-  <div class="carousel-inner">
-
-    <div class="carousel-item active">
-      <img src="img/camarafoco.jpeg" class="card-img-top" alt="Auriculares A6S Negro" loading="eager">
-    </div>
-
-  </div>
-
-  <button class="carousel-control-prev" type="button"
-          data-bs-target="#auricularesA6S" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon"></span>
-  </button>
-
-  <button class="carousel-control-next" type="button"
-          data-bs-target="#auricularesA6S" data-bs-slide="next">
-    <span class="carousel-control-next-icon"></span>
-  </button>
-</div>
-<div class="card-body text-center">
-<h6>Camara foco</h6>
-<p class="price">$30.000</p>
-<div class="text-muted small mb-1">Color disponible</div>
-<div class="color-options mb-2" data-product="a6s">
-  <button type="button" class="color-chip active" data-color-name="Negro" data-slide="0" data-img="img/camarafoco.jpeg" style="background:#111111;" title="Negro"></button>
-  <button type="button" class="color-chip" data-color-name="Blanco" data-slide="1" data-img="img/camarafocoblanco.png" style="background:#ffffff;" title="Blanco"></button>
-</div>
-<small class="color-selected-label text-muted">Color seleccionado: Negro</small>
-<input type="number" value="1" class="form-control qty-input mb-2">
-<button data-product-id="p002" class="btn btn-primary add" data-base-name="Camara foco" data-name="Camara foco (Negro)" data-price="30000" data-img="img/camarafoco.jpeg">Agregar</button>
-</div></div></div>
-
-<!-- 6 -->
-<div class="col-md-3"><div class="card product-card">
 <div id="auricularesP9" class="carousel slide">
   <div class="carousel-inner">
 
@@ -2329,7 +2295,7 @@ let memberCouponPercent = 0;
 const CART_STORAGE_KEY = "eltec-cart";
 const unavailableProducts = Array.from(document.querySelectorAll('.add[data-out-of-stock="true"]')).map(btn => ({
   id:btn.dataset.productId, name:btn.dataset.baseName || btn.dataset.name
-}));
+})).concat([{ id:"p002", name:"Camara foco" }]);
 function isOutOfStock(item) {
   return unavailableProducts.some(p => item.productId === p.id ||
     (p.name && (item.name === p.name || item.name?.startsWith(p.name + " ("))));
