@@ -68,6 +68,7 @@ function start() {
     document.getElementById('search').value = '';
     if (typeof window.showAllMemberProducts === 'function') window.showAllMemberProducts();
     window.eltecShowPilaVariant?.(id);
+    window.eltecShowMarkerVariant?.(id);
     entry.card.scrollIntoView({ behavior:'auto', block:'center' });
     entry.button.focus({ preventScroll:true });
   }

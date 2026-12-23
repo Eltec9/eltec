@@ -903,6 +903,13 @@ html[data-theme="dark"] .catalog-grid .add[data-out-of-stock="true"]:disabled{
 .pila-choice:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
 html[data-theme="dark"] .pila-choices{color:#b1c1d8}
 html[data-theme="dark"] .pila-choice:not([aria-pressed="true"]){background:#192538;color:#c8ddff;border-color:#435570}
+.marker-inactive{display:none!important}
+.marker-choices{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.8rem;color:#526681;flex-wrap:wrap}
+.marker-choice{border:1px solid #bacde8;background:#fff;color:#174ea6;border-radius:9px;padding:4px 10px;font-weight:650}
+.marker-choice[aria-pressed="true"]{background:#1761c5;color:white;border-color:#1761c5}
+.marker-choice:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+html[data-theme="dark"] .marker-choices{color:#b1c1d8}
+html[data-theme="dark"] .marker-choice:not([aria-pressed="true"]){background:#192538;color:#c8ddff;border-color:#435570}
 </style>
 <link rel="stylesheet" href="./polish.css">
 </head>
@@ -2492,6 +2499,7 @@ function updateCategoryButtons(){
 function filterProducts(){
   const input = document.getElementById("search").value.toLowerCase();
   window.eltecMatchPilaSearch?.(input);
+  window.eltecMatchMarkerSearch?.(input);
   document.querySelectorAll(".product-card").forEach(card=>{
     const nombre = card.querySelector("h6").textContent.toLowerCase();
     const category = card.dataset.category;
@@ -2903,5 +2911,6 @@ function buscar(){
 <script type="module" src="./cart-sync.js"></script>
 <script src="./search.js"></script>
 <script src="./pila-group.js"></script>
+<script src="./marker-group.js"></script>
 </body>
 </html>
