@@ -1218,35 +1218,6 @@ html[data-theme="dark"] .variant-choice:not([aria-pressed="true"]){background:#1
 
 <!-- 10 -->
 <div class="col-md-3"><div class="card product-card">
-<div id="cargadorsamsung" class="carousel slide">
-  <div class="carousel-inner">
-
-    <div class="carousel-item active">
-      <img src="img/CargadorSamsung1.jpeg" class="card-img-top">
-    </div>
-
-  </div>
-
-  <button class="carousel-control-prev" type="button"
-          data-bs-target="#cargadorsamsung" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon"></span>
-  </button>
-
-  <button class="carousel-control-next" type="button"
-          data-bs-target="#cargadorsamsung" data-bs-slide="next">
-    <span class="carousel-control-next-icon"></span>
-  </button>
-</div>
-<div class="card-body text-center">
-<h6>Cargador Samsung</h6>
-<p class="price">$10.500</p>
-<input type="number" value="1" class="form-control qty-input mb-2">
-<span class="stock-badge">Sin stock</span>
-<button data-product-id="p005" class="btn btn-primary add" data-out-of-stock="true" disabled data-name="Cargador Samsung" data-price="10500" data-img="img/CargadorSamsung1.jpeg">No disponible</button>
-</div></div></div>
-
-<!-- 24 -->
-<div class="col-md-3"><div class="card product-card">
 <div id="marcadores36" class="carousel slide">
   <div class="carousel-inner">
 
@@ -2309,7 +2280,7 @@ let memberCouponPercent = 0;
 const CART_STORAGE_KEY = "eltec-cart";
 const unavailableProducts = Array.from(document.querySelectorAll('.add[data-out-of-stock="true"]')).map(btn => ({
   id:btn.dataset.productId, name:btn.dataset.baseName || btn.dataset.name
-})).concat([{ id:"p002", name:"Camara foco" }]);
+})).concat([{ id:"p002", name:"Camara foco" }, { id:"p005", name:"Cargador Samsung" }]);
 function isOutOfStock(item) {
   return unavailableProducts.some(p => item.productId === p.id ||
     (p.name && (item.name === p.name || item.name?.startsWith(p.name + " ("))));
